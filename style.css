@@ -117,6 +117,7 @@ footer {
   padding: 0.5rem 1rem;
   color: #333;
   text-decoration: none;
+  top: 100%;
 }
 
 .dropdown-content a:hover {
