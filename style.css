@@ -195,3 +195,6 @@ footer {
   .sidebar { width: 100%; }
 }
 html { scroll-behavior: smooth; }
+.category-section { display: none; }
+.category-section.active { display: block; }
+.catalog-hint { color: #777; font-size: 14px; }

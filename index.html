@@ -37,21 +37,38 @@
     <aside class="sidebar">
     </aside>
 
-   <main class="main-content">
-  <section id="hvoinye">
+  <main class="main-content">
+  <div id="catalog">
+    <h2>Каталог</h2>
+    <p class="catalog-hint">Выберите категорию в меню «Каталог» выше, чтобы увидеть товары.</p>
+  </div>
+
+  <section id="hvoinye" class="category-section">
     <h2>Хвойные растения</h2>
     <div class="catalog-grid">
-      <!-- сюда карточки туй и сосен, которые у тебя уже есть -->
+      <article class="product-card">
+        <div class="card-image" style="background:#d8ecd8;">🌿</div>
+        <h3>Туя западная «Смарагд»</h3>
+        <p class="price">1 500 ₽</p>
+        <p class="description">Вечнозелёный кустарник, высота 1,5–2 м.</p>
+        <button class="btn-order">Заказать</button>
+      </article>
+
+      <article class="product-card">
+        <div class="card-image" style="background:#d9e6d0;">🌲</div>
+        <h3>Сосна горная «Mugo»</h3>
+        <p class="price">2 200 ₽</p>
+        <p class="description">Компактная хвойная сосна для сада и рокария.</p>
+        <button class="btn-order">Заказать</button>
+      </article>
     </div>
   </section>
 
-  <section id="grunty">
+  <section id="grunty" class="category-section">
     <h2>Грунты</h2>
     <div class="catalog-grid">
       <article class="product-card">
-        <div class="card-image" style="background:#e8e0d0;">
-          <img src="img/grunt-universalnyi.jpg" alt="Грунт универсальный">
-        </div>
+        <div class="card-image" style="background:#e8e0d0;">🪣</div>
         <h3>Грунт универсальный, 50 л</h3>
         <p class="price">350 ₽</p>
         <p class="description">Питательный грунт для рассады и комнатных растений.</p>
@@ -59,9 +76,7 @@
       </article>
 
       <article class="product-card">
-        <div class="card-image" style="background:#d9cdb8;">
-          <img src="img/torf.jpg" alt="Торф">
-        </div>
+        <div class="card-image" style="background:#d9cdb8;">🧺</div>
         <h3>Торф верховой, 250 л</h3>
         <p class="price">890 ₽</p>
         <p class="description">Кислый торф для хвойных, гортензий и голубики.</p>
@@ -70,13 +85,20 @@
     </div>
   </section>
 
-  <section id="udobreniya">
+  <section id="udobreniya" class="category-section">
     <h2>Удобрения</h2>
     <div class="catalog-grid">
-      <!-- карточка удобрения для хвойных переезжает сюда -->
+      <article class="product-card">
+        <div class="card-image" style="background:#e0e8dc;">🌱</div>
+        <h3>Удобрение для хвойных, 1 кг</h3>
+        <p class="price">420 ₽</p>
+        <p class="description">Весеннее питание для яркой хвои.</p>
+        <button class="btn-order">Заказать</button>
+      </article>
     </div>
   </section>
 </main>
+
 
   </div>
 
