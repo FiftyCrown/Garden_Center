@@ -196,10 +196,3 @@ header {
   background: #1a1a1a;
   white-space: nowrap;      /* слова внутри пунктов тоже не переносятся */
 }
-
-.top-bar a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-  white-space: nowrap;
-}
