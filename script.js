@@ -12,30 +12,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const catalogBtn = document.getElementById('catalogBtn');
 const catalogDropdown = document.getElementById('catalogDropdown');
 
-// Открыть/закрыть по клику на кнопку
-catalogBtn.addEventListener('click', function (event) {
-  event.stopPropagation(); // чтобы клик не «улетел» в document и сразу не закрыл меню
-  catalogDropdown.classList.toggle('open');
-});
-
-// Закрыть при клике в любом другом месте страницы
-document.addEventListener('click', function (event) {
-  if (!event.target.closest('.catalog-menu')) {
-    catalogDropdown.classList.remove('open');
-  }
-});
-
-const catalogTrigger = document.querySelector('.catalog-trigger');
+const catalogBtn = document.getElementById('catalogBtn');
 const catalogDropdown = document.getElementById('catalogDropdown');
 
-catalogTrigger.addEventListener('click', function (e) {
-  e.preventDefault();
-  e.stopPropagation();
+catalogBtn.addEventListener('click', function (event) {
+  event.stopPropagation();
   catalogDropdown.classList.toggle('open');
 });
 
-document.addEventListener('click', function (e) {
-  if (!e.target.closest('.catalog-dropdown-wrapper')) {
+document.addEventListener('click', function (event) {
+  if (!event.target.closest('.catalog-menu')) {
     catalogDropdown.classList.remove('open');
   }
 });
