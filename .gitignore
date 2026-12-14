@@ -173,3 +173,8 @@ build/
 *.log
 tmp/
 temp/
+git rm --cached -r .vscode
+git rm --cached -r node_modules
+# (если такие папки у тебя есть и они уже в репозитории)
+git commit -m "Убрали лишнее из отслеживания"
+git push
