@@ -24,3 +24,18 @@ document.addEventListener('click', function (event) {
     catalogDropdown.classList.remove('open');
   }
 });
+
+const catalogTrigger = document.querySelector('.catalog-trigger');
+const catalogDropdown = document.getElementById('catalogDropdown');
+
+catalogTrigger.addEventListener('click', function (e) {
+  e.preventDefault();
+  e.stopPropagation();
+  catalogDropdown.classList.toggle('open');
+});
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.catalog-dropdown-wrapper')) {
+    catalogDropdown.classList.remove('open');
+  }
+});
