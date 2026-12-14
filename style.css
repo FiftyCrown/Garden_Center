@@ -140,3 +140,24 @@ header {
   text-align: center;
   padding: 0.5rem 1rem;
 }
+
+
+.header-banner {
+  background-image: url('img/banner.jpg');
+  background-size: cover;       /* заполняет блок, обрезая лишнее, но без искажений */
+  background-position: center; /* центрирует важную часть картинки */
+  background-repeat: no-repeat;
+  
+  min-height: 300px;           /* задаём высоту шапки, чтобы баннер был заметным */
+  width: 100%;
+  position: relative;
+}
+
+.header-content {
+  padding: 1rem;
+  /* если нужно, чтобы текст был по центру по вертикали — можно добавить flex */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
