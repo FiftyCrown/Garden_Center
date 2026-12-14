@@ -90,3 +90,41 @@ footer {
 .product-card .btn:hover {
   background: #256a29;
 }
+
+/* Обёртка, чтобы меню позиционировалось относительно кнопки */
+.dropdown {
+  position: relative;
+}
+
+/* Скрытый список */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;          /* раскрывается сразу под кнопкой */
+  left: 0;
+  min-width: 200px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0;
+  z-index: 100;       /* чтобы меню было поверх карточек каталога */
+}
+
+/* Пункт выпадающего списка */
+.dropdown-content a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #333;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  background: #f0f7f0; /* светло-зелёная подсветка, в тему садового центра */
+  color: #2e7d32;
+}
+
+/* Само выпадение при наведении */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
