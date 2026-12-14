@@ -194,3 +194,4 @@ footer {
   .page-wrapper { flex-direction: column; }
   .sidebar { width: 100%; }
 }
+html { scroll-behavior: smooth; }
