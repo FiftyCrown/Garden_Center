@@ -129,3 +129,14 @@ footer {
 .dropdown:hover .dropdown-content {
   display: block;
 }
+
+.header-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+header {
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
