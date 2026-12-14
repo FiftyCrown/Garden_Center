@@ -177,3 +177,9 @@ header {
   height: auto;
   display: block;
 }
+@media (min-width: 961px) {
+  .header-banner {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
