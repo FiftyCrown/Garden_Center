@@ -1,4 +1,4 @@
-/* Сброс базовых отступов */
+/* ===== Сброс базовых отступов ===== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,18 +11,16 @@ body {
   background-color: #f9f9f9;
 }
 
-/* Верхняя панель: меню в одну строку */
+/* ===== Верхняя панель: меню в одну строку ===== */
 .top-bar {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;          /* разрешаем перенос только на узких экранах */
   justify-content: center;
   align-items: center;
   gap: 32px;
-  padding: 16px 0;
+  padding: 16px 24px;
   background-color: #1a1a1a;
   color: #fff;
-  white-space: nowrap;
 }
 
 .top-bar a {
@@ -30,159 +28,14 @@ body {
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
-  white-space: nowrap;
+  white-space: nowrap;      /* слова внутри пункта не разрываются */
 }
 
 .top-bar a:hover {
   color: #2e8b57;
 }
 
-/* Общая сетка страницы */
-.page-layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-/* Сайдбар с категориями */
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.categories {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.cat-link {
-  display: block;
-  padding: 10px 0;
-  color: #333;
-  text-decoration: none;
-  font-size: 14px;
-  border-bottom: 1px solid #eee;
-}
-
-.cat-link:last-child {
-  border-bottom: none;
-}
-
-.cat-link:hover {
-  color: #2e8b57;
-  padding-left: 4px;
-}
-
-/* Центральная часть */
-.main-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.intro-header h1 {
-  margin: 0 0 4px 0;
-  font-size: 28px;
-  color: #222;
-}
-
-.address {
-  margin: 0;
-  color: #555;
-  font-size: 15px;
-}
-
-/* Каталог (сетка карточек) */
-.catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-.product-card {
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-}
-
-.product-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-.product-card h3 {
-  margin: 0 0 4px 0;
-  font-size: 16px;
-  color: #222;
-}
-
-.price {
-  margin: 0;
-  font-weight: bold;
-  color: #2e8b57;
-  font-size: 16px;
-}
-
-.description {
-  margin: 0;
-  font-size: 13px;
-  color: #555;
-  flex-grow: 1;
-}
-
-.btn {
-  display: block;
-  text-align: center;
-  padding: 10px;
-  background: #2e8b57;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.btn:hover {
-  background: #226f44;
-}
-
-/* Адаптив: на мобильных убираем сайдбар в конец или скрываем */
-@media (max-width: 768px) {
-  .page-layout {
-    grid-template-columns: 1fr;
-  }
-  .sidebar {
-    order: 2;
-  }
-  .top-bar {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 12px;
-  }
-  .top-bar a {
-    font-size: 13px;
-  }
-}
-/* Обёртка нужна, чтобы выпадающий список позиционировался от кнопки */
-.catalog-menu {
-  position: relative;
-}
-
+/* ===== Кнопка «Каталог» ===== */
 .catalog-btn {
   background: none;
   border: none;
@@ -198,100 +51,12 @@ body {
   color: #2e8b57;
 }
 
-/* Сам выпадающий список: по умолчанию скрыт */
-.catalog-dropdown {
-  display: none;
-  position: absolute;
-  top: 100%;              /* раскрывается сразу под панелью */
-  left: 0;
-  background: #fff;
-  min-width: 220px;
-  border-radius: 0 0 8px 8px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-  padding: 8px 0;
-  z-index: 100;           /* чтобы список был поверх карточек каталога */
-}
-
-/* Класс-переключатель: когда он есть — список показан */
-.catalog-dropdown.open {
-  display: block;
-}
-
-.catalog-dropdown a {
-  display: block;
-  padding: 10px 16px;
-  color: #333;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.catalog-dropdown a:hover {
-  background: #f2f2f2;
-  color: #2e8b57;
-}
-
-.top-bar {
-  display: flex;
-  flex-wrap: wrap;            /* Разрешаем перенос на новую строку */
-  gap: 12px;                  /* Отступы между пунктами */
-  align-items: center;
-}
-
-.top-bar a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  white-space: nowrap;        /* Чтобы текст ссылки не разрывался */
-}
-
-.top-bar a:hover {
-  color: #2e8b57;
-}
-
-/* Контейнер для выпадающего списка — ставим рядом с меню */
-.catalog-dropdown-wrapper {
+/* ===== Обёртка выпадающего списка ===== */
+.catalog-menu {
   position: relative;
-  display: inline-block;
 }
 
+/* ===== Выпадающий список категорий ===== */
 .catalog-dropdown {
   display: none;
   position: absolute;
-  top: 100%;                  /* Сразу под строкой меню */
-  left: 0;
-  background: #fff;
-  min-width: 220px;
-  border-radius: 0 0 8px 8px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-  padding: 8px 0;
-  z-index: 100;
-  margin-top: 8px;            /* Небольшой отступ от меню */
-}
-
-.catalog-dropdown.open {
-  display: block;
-}
-
-.catalog-dropdown a {
-  display: block;
-  padding: 10px 16px;
-  color: #333;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.catalog-dropdown a:hover {
-  background: #f2f2f2;
-  color: #2e8b57;
-}
-
-/* На мобильных можно сделать меню компактнее */
-@media (max-width: 768px) {
-  .top-bar {
-    justify-content: space-between;
-  }
-  .catalog-dropdown-wrapper {
-    order: 99;                /* Переносим выпадающий список в конец строки */
-  }
-}
