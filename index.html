@@ -7,100 +7,75 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <header>
-      <header class="header-banner">
-  <div class="header-content">
-    <h1>Garden Center</h1>
-    <nav>
-      <!-- ссылки -->
-    </nav>
-  </div>
-<header class="header-banner">
-  <div class="header-content">
-    <img src="img/mainheadbanner.jpeg" alt="Добро пожаловать в Garden Center" class="header-img">
-    <h1>Garden Center</h1>
-  </div>
-
-  <nav>
+   <header>
+  <div class="top-bar">
     <a href="#about">Обо мне</a>
-    <div class="dropdown">
-      <a href="#catalog" class="dropdown-btn">Каталог ▾</a>
-      <div class="dropdown-content">
-        <a href="#catalog">Хвойные растения</a>
-        <a href="#catalog">Грунты</a>
-        <a href="#catalog">Удобрения</a>
-        <a href="#catalog">Плодовые деревья</a>
-        <a href="#catalog">Декоративные кустарники</a>
-        <a href="#catalog">Травянистые растения</a>
-        <a href="#catalog">Растения на штамбе</a>
-        <a href="#catalog">Товары для сада</a>
-      </div>
-    </div>
+    <a href="#catalog">Каталог</a>
     <a href="#services">Услуги</a>
     <a href="#contacts">Контакты</a>
-  </nav>
+  </div>
 </header>
 
+<main class="page-layout">
+  <!-- Левая колонка: категории -->
+  <aside class="sidebar">
+    <nav class="categories">
+      <a href="#catalog" class="cat-link">Хвойные растения</a>
+      <a href="#catalog" class="cat-link">Грунты</a>
+      <a href="#catalog" class="cat-link">Удобрения</a>
+      <a href="#catalog" class="cat-link">Плодовые деревья</a>
+      <a href="#catalog" class="cat-link">Декоративные кустарники</a>
+      <a href="#catalog" class="cat-link">Травянистые растения</a>
+      <a href="#catalog" class="cat-link">Растения на штамбе</a>
+      <a href="#catalog" class="cat-link">Товары для сада</a>
+    </nav>
+  </aside>
 
-    <main>
-      <section id="about">
-        <h1>Садовый Центр "Зеленый Квартал"</h1>
-        <p>г.Никольское, Тосненский р-н, Советский пр-кт, 146</p>
-      </section>
-<section id="catalog">
-  <h2>Каталог</h2>
-  <div class="catalog-grid">
+  <!-- Центральная часть: заголовок, адрес, каталог -->
+  <section class="main-content">
+    <header class="intro-header">
+      <h1>Садовый Центр "Зеленый Квартал"</h1>
+      <p class="address">г. Никольское, Тосненский р-н, Советский пр-кт, 146</p>
+    </header>
 
-    <article class="product-card">
-      <img src="img/tuya.jpg" alt="Туя западная">
-      <h3>Туя западная «Смарагд»</h3>
-      <p class="price">1 500 ₽</p>
-      <p class="description">Вечнозелёный кустарник, высота 1,5–2 м.</p>
-      <a class="btn" href="#contacts">Заказать</a>
-    </article>
+    <section id="catalog">
+      <h2>Каталог</h2>
+      <div class="catalog-grid">
+        <article class="product-card">
+          <img src="img/tuya.jpg" alt="Туя западная">
+          <h3>Туя западная «Смарагд»</h3>
+          <p class="price">1 500 ₽</p>
+          <p class="description">Вечнозелёный кустарник, высота 1,5–2 м.</p>
+          <a class="btn" href="#contacts">Заказать</a>
+        </article>
 
-    <article class="product-card">
-      <img src="img/sosna.jpg" alt="Сосна горная">
-      <h3>Сосна горная «Mugo»</h3>
-      <p class="price">2 200 ₽</p>
-      <p class="description">Компактная хвойная сосна для сада и рокария.</p>
-      <a class="btn" href="#contacts">Заказать</a>
-    </article>
+        <article class="product-card">
+          <img src="img/sosna.jpg" alt="Сосна горная">
+          <h3>Сосна горная «Mugo»</h3>
+          <p class="price">2 200 ₽</p>
+          <p class="description">Компактная хвойная сосна для сада и рокария.</p>
+          <a class="btn" href="#contacts">Заказать</a>
+        </article>
 
-    <article class="product-card">
-      <img src="img/substrate.PNG" alt="substrate">
-      <h3>Торфяной Питательный Субстрат, 250 л</h3>
-      <p class="price">1789 ₽</p>
-      <p class="description">Профессиональный готовый торфяной питательный субстрат.</p>
-      <a class="btn" href="#contacts">Заказать</a>
-    </article>
+        <article class="product-card">
+          <img src="img/substrate.PNG" alt="Субстрат">
+          <h3>Торфяной Питательный Субстрат, 250 л</h3>
+          <p class="price">1789 ₽</p>
+          <p class="description">Профессиональный готовый торфяной питательный субстрат.</p>
+          <a class="btn" href="#contacts">Заказать</a>
+        </article>
 
-    <article class="product-card">
-      <img src="img/konfont.jpg" alt="Комплексное удобрение">
-      <h3>Удобрение для хвойных, 1 кг</h3>
-      <p class="price">420 ₽</p>
-      <p class="description">Весеннее питание для яркой хвои.</p>
-      <a class="btn" href="#contacts">Заказать</a>
-    </article>
-
-  </div>
-</section>
-
-      <section id="services">
-        <h2>Саженцы растений</h2>
-        <ul>
-          <li>Хвойники</li>
-          <li>Плодовые</li>
-          <li>Декоративные</li>
-        </ul>
-      </section>
-
-      <section id="contacts">
-        <h2>Контакты</h2>
-        <p>Email: muhha@list.com</p>
-        <p>Телефон: +7 (952) 228 49 58</p>
-      </section>
-    </main>
+        <article class="product-card">
+          <img src="img/konfont.jpg" alt="Удобрение">
+          <h3>Удобрение для хвойных, 1 кг</h3>
+          <p class="price">420 ₽</p>
+          <p class="description">Весеннее питание для яркой хвои.</p>
+          <a class="btn" href="#contacts">Заказать</a>
+        </article>
+      </div>
+    </section>
+  </section>
+</main>
 
     <footer>
       <p>&copy; 2027 [FiftyCrown]. Все права защищены.</p>
