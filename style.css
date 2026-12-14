@@ -161,3 +161,19 @@ header {
   justify-content: center;
   height: 100%;
 }
+
+.header-banner {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header-content {
+  text-align: center;
+}
+
+.header-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
