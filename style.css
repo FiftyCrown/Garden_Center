@@ -183,16 +183,3 @@ header {
     margin-left: calc(50% - 50vw);
   }
 }
-
-
-.top-bar {
-  display: flex;
-  flex-direction: row;      /* все пункты строго в одну строку */
-  flex-wrap: nowrap;        /* запрещаем перенос на новую строку */
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
-  padding: 12px 16px;
-  background: #1a1a1a;
-  white-space: nowrap;      /* слова внутри пунктов тоже не переносятся */
-}
