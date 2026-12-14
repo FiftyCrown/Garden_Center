@@ -229,3 +229,69 @@ body {
   background: #f2f2f2;
   color: #2e8b57;
 }
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;            /* Разрешаем перенос на новую строку */
+  gap: 12px;                  /* Отступы между пунктами */
+  align-items: center;
+}
+
+.top-bar a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;        /* Чтобы текст ссылки не разрывался */
+}
+
+.top-bar a:hover {
+  color: #2e8b57;
+}
+
+/* Контейнер для выпадающего списка — ставим рядом с меню */
+.catalog-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.catalog-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;                  /* Сразу под строкой меню */
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  padding: 8px 0;
+  z-index: 100;
+  margin-top: 8px;            /* Небольшой отступ от меню */
+}
+
+.catalog-dropdown.open {
+  display: block;
+}
+
+.catalog-dropdown a {
+  display: block;
+  padding: 10px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.catalog-dropdown a:hover {
+  background: #f2f2f2;
+  color: #2e8b57;
+}
+
+/* На мобильных можно сделать меню компактнее */
+@media (max-width: 768px) {
+  .top-bar {
+    justify-content: space-between;
+  }
+  .catalog-dropdown-wrapper {
+    order: 99;                /* Переносим выпадающий список в конец строки */
+  }
+}
