@@ -178,3 +178,54 @@ body {
     font-size: 13px;
   }
 }
+/* Обёртка нужна, чтобы выпадающий список позиционировался от кнопки */
+.catalog-menu {
+  position: relative;
+}
+
+.catalog-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.catalog-btn:hover {
+  color: #2e8b57;
+}
+
+/* Сам выпадающий список: по умолчанию скрыт */
+.catalog-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;              /* раскрывается сразу под панелью */
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  padding: 8px 0;
+  z-index: 100;           /* чтобы список был поверх карточек каталога */
+}
+
+/* Класс-переключатель: когда он есть — список показан */
+.catalog-dropdown.open {
+  display: block;
+}
+
+.catalog-dropdown a {
+  display: block;
+  padding: 10px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.catalog-dropdown a:hover {
+  background: #f2f2f2;
+  color: #2e8b57;
+}
