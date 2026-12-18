@@ -245,6 +245,30 @@
       <p>&copy; 2027 FiftyCrown. Все права защищены.</p>
     </footer>
 
+        <!-- Корзина -->
+    <button class="cart-fab" id="cartBtn" title="Корзина">
+      🛒<span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-window">
+        <div class="cart-head">
+          <h3>Корзина</h3>
+          <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <p class="cart-empty" id="cartEmpty">Корзина пуста</p>
+        <div class="cart-total-row">
+          <span>Итого:</span>
+          <span class="cart-total" id="cartTotal">0 ₽</span>
+        </div>
+        <a class="btn-order cart-order" id="cartOrder"
+           href="https://vk.ru/im?sel=-189020645"
+           target="_blank" rel="noopener">Заказать через ВК</a>
+      </div>
+    </div>
+
     <script src="script.js"></script>
+
   </body>
 </html>
