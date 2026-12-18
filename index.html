@@ -36,61 +36,78 @@
       </div>
     </header>
 
-   <!-- ===== Хиты продаж ===== -->
+  <!-- ===== Хиты продаж ===== -->
 <section class="hits-section">
   <h2 class="hits-title">Хиты продаж</h2>
-  <div class="carousel" id="hitsCarousel">
-    <button class="carousel-arrow prev" aria-label="Назад">&#10094;</button>
+  <div class="hits-carousel" id="hitsCarousel">
+    <button class="hits-arrow prev" aria-label="Назад">&#10094;</button>
 
-    <div class="carousel-viewport">
-      <div class="carousel-track">
-        <div class="carousel-slide">
+    <div class="hits-viewport">
+      <div class="hits-track">
+
+        <div class="hit-card">
           <img src="img/substrate.jpg" alt="Торфяной питательный субстрат, 250 л">
-          <div class="slide-info">
-            <h3>Торфяной питательный субстрат, 250 л</h3>
-            <p>Обогащённый субстрат для рассады, цветов и садовых культур.</p>
-            <span class="slide-price">1 789 ₽</span>
-            <a class="slide-btn" href="#grunty">Смотреть в каталоге</a>
-          </div>
+          <h3>Торфяной питательный субстрат, 250 л</h3>
+          <p class="hit-price">1 789 ₽</p>
+          <button class="hit-add" data-name="Торфяной питательный субстрат, 250 л" data-price="1 789 ₽">В корзину</button>
         </div>
 
-        <div class="carousel-slide">
+        <div class="hit-card">
           <img src="img/netr250.png" alt="Торфяной нейтрализованный грунт, 250 л">
-          <div class="slide-info">
-            <h3>Торфяной нейтрализованный грунт, 250 л</h3>
-            <p>Готовый к применению грунт с нейтрализованной кислотностью.</p>
-            <span class="slide-price">1 599 ₽</span>
-            <a class="slide-btn" href="#grunty">Смотреть в каталоге</a>
-          </div>
+          <h3>Торфяной нейтрализованный грунт, 250 л</h3>
+          <p class="hit-price">1 599 ₽</p>
+          <button class="hit-add" data-name="Торфяной нейтрализованный грунт, 250 л" data-price="1 599 ₽">В корзину</button>
         </div>
 
-        <div class="carousel-slide">
+        <div class="hit-card">
           <img src="img/kisly150.png" alt="Торфяной кислый субстрат, 150 л">
-          <div class="slide-info">
-            <h3>Торфяной кислый субстрат, 150 л</h3>
-            <p>Кислый торф для голубики, гортензий, хвойных и рододендронов.</p>
-            <span class="slide-price">1 169 ₽</span>
-            <a class="slide-btn" href="#grunty">Смотреть в каталоге</a>
-          </div>
+          <h3>Торфяной кислый субстрат, 150 л</h3>
+          <p class="hit-price">1 169 ₽</p>
+          <button class="hit-add" data-name="Торфяной кислый субстрат, 150 л" data-price="1 169 ₽">В корзину</button>
         </div>
 
-        <div class="carousel-slide">
-          <img src="img/IdealUno.png" alt="Идеал универсальный, 50 л">
-          <div class="slide-info">
-            <h3>Идеал универсальный, 50 л</h3>
-            <p>Универсальный грунт для комнатных и садовых растений.</p>
-            <span class="slide-price">449 ₽</span>
-            <a class="slide-btn" href="#grunty">Смотреть в каталоге</a>
-          </div>
+        <div class="hit-card">
+          <img src="img/kisly250.png" alt="Торфяной кислый грунт, 250 л">
+          <h3>Торфяной кислый грунт, 250 л</h3>
+          <p class="hit-price">1 499 ₽</p>
+          <button class="hit-add" data-name="Торфяной кислый грунт, 250 л" data-price="1 499 ₽">В корзину</button>
         </div>
+
+        <div class="hit-card">
+          <img src="img/TVCvet2-5.png" alt="Terra Vita цветочная">
+          <h3>Terra Vita цветочная</h3>
+          <p class="hit-price">89 ₽</p>
+          <button class="hit-add" data-name="Terra Vita цветочная" data-price="89 ₽">В корзину</button>
+        </div>
+
+        <div class="hit-card">
+          <img src="img/SCUno50.png" alt="Сад Чудес универсальный">
+          <h3>Сад Чудес универсальный</h3>
+          <p class="hit-price">449 ₽</p>
+          <button class="hit-add" data-name="Сад Чудес универсальный, 50 л" data-price="449 ₽">В корзину</button>
+        </div>
+
+        <div class="hit-card">
+          <img src="img/TNUno.png" alt="Грунт Терранова">
+          <h3>Терранова универсальный</h3>
+          <p class="hit-price">779 ₽</p>
+          <button class="hit-add" data-name="Терранова, 50 л" data-price="779 ₽">В корзину</button>
+        </div>
+
+        <div class="hit-card">
+          <img src="img/IdealUno.png" alt="Идеал универсальный">
+          <h3>Идеал универсальный</h3>
+          <p class="hit-price">449 ₽</p>
+          <button class="hit-add" data-name="Идеал универсальный, 50 л" data-price="449 ₽">В корзину</button>
+        </div>
+
       </div>
-
-      <div class="carousel-dots"></div>
     </div>
 
-    <button class="carousel-arrow next" aria-label="Вперёд">&#10095;</button>
+    <button class="hits-arrow next" aria-label="Вперёд">&#10095;</button>
   </div>
 </section>
+
     <div class="page-wrapper">
       <aside class="sidebar"></aside>
 

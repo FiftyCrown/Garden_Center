@@ -523,3 +523,113 @@ footer {
   font-size: 14px;
   text-align: center;
 }
+
+/* ===== Хиты продаж / карусель ===== */
+.hits-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.hits-title {
+  color: #eaf5ea;
+  margin-bottom: 20px;
+}
+
+.hits-carousel {
+  position: relative;
+}
+
+.hits-viewport {
+  overflow: hidden;
+}
+
+.hits-track {
+  display: flex;
+  gap: 15px;
+  transition: transform 0.5s ease;
+}
+
+.hit-card {
+  min-width: calc((100% - 45px) / 4);
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.hit-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.hit-card h3 {
+  font-size: 15px;
+  line-height: 1.3;
+  color: #222;
+  margin-bottom: 10px;
+  flex-grow: 1;
+}
+
+.hit-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1c7a1c;
+  margin-bottom: 10px;
+}
+
+.hit-add {
+  background: #2ea44f;
+  color: #fff;
+  border: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hit-add:hover {
+  background: #34b95a;
+}
+
+/* круглые стрелки снаружи, как в референсе */
+.hits-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #333;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s, background 0.2s;
+}
+
+.hits-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: #ffffff;
+}
+
+.hits-arrow.prev { left: -22px; }
+.hits-arrow.next { right: -22px; }
+
+@media (max-width: 1000px) {
+  .hit-card { min-width: calc((100% - 15px) / 2); }
+}
+
+@media (max-width: 600px) {
+  .hit-card { min-width: 100%; }
+  .hits-arrow.prev { left: 6px; }
+  .hits-arrow.next { right: 6px; }
+}
