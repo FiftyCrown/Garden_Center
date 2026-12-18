@@ -85,7 +85,7 @@ let cart = JSON.parse(localStorage.getItem('gardenCart') || '[]');
 // Подставь свои значения из EmailJS
 const SERVICE_ID = 'service_8dxo179';
 const TEMPLATE_ID = 'template_qeuiqa9';
-const PUBLIC_KEY = 'MVjzc-GIY856uMUMs';
+const PUBLIC_KEY = 'MVjzc-GlY856uMUMs';
 if (window.emailjs) emailjs.init({ publicKey: PUBLIC_KEY });
 
 
