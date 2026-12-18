@@ -210,6 +210,14 @@ if (cartModal && cartBtnEl) {
     cartModal.classList.add('open');
   });
 
+    document.getElementById('cartClear').addEventListener('click', () => {
+    if (cart.length === 0) return;
+    if (confirm('Очистить корзину?')) {
+      cart = [];
+      renderCart();
+    }
+  });
+
   document.getElementById('cartClose').addEventListener('click', () => {
     cartModal.classList.remove('open');
   });

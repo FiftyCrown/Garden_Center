@@ -676,3 +676,20 @@ footer {
 .hit-card .hit-bulk:empty {
   display: none;
 }
+
+.cart-clear {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #cfe0cf;
+  border-radius: 10px;
+  background: transparent;
+  color: #4a6b4a;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cart-clear:hover {
+  background: #f0f5ef;
+}
