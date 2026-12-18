@@ -410,3 +410,116 @@ footer {
   width: 100%;
   box-sizing: border-box;
 }
+
+
+/* ===== Форма заказа ===== */
+.order-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none; /* окно скрыто, открывается классом .open */
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.order-overlay.open {
+  display: flex;
+}
+
+.order-window {
+  width: min(440px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #2b3e30;
+  border-radius: 12px;
+  padding: 20px;
+  color: #eaf2ea;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#orderForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#orderForm input {
+  background: #22402a;
+  border: 1px solid rgba(168, 230, 163, 0.4);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #f5f0e6;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+#orderForm input::placeholder {
+  color: #9fb8a0;
+}
+
+#orderForm input:focus {
+  outline: none;
+  border-color: #a8e6a3;
+}
+
+.delivery-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.delivery-btn {
+  flex: 1;
+  padding: 9px 0;
+  border: 1.5px solid #a8e6a3;
+  background: transparent;
+  color: #a8e6a3;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.delivery-btn.active {
+  background: #a8e6a3;
+  color: #2b3e30;
+}
+
+.pickup-note {
+  display: none;
+  color: #f0c46a;
+  font-size: 13px;
+  margin-top: -4px;
+}
+
+.pickup-note.visible {
+  display: block;
+}
+
+.order-summary {
+  background: #22402a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  white-space: pre-line;
+  max-height: 180px;
+  overflow-y: auto;
+  color: #dcd0c0;
+}
+
+.order-submit {
+  width: 100%;
+}
+
+.order-status {
+  min-height: 20px;
+  font-size: 14px;
+  text-align: center;
+}

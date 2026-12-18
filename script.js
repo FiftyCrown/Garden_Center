@@ -82,6 +82,14 @@ document.querySelectorAll('.product-card').forEach((card) => {
 const CART_VK_URL = 'https://vk.ru/im?sel=-189020645';
 let cart = JSON.parse(localStorage.getItem('gardenCart') || '[]');
 
+// Подставь свои значения из EmailJS
+const SERVICE_ID = 'service_8dxo179';
+const TEMPLATE_ID = 'template_qeuiqa9';
+const PUBLIC_KEY = 'MVjzc-GIY856uMUMs';
+if (window.emailjs) emailjs.init({ publicKey: PUBLIC_KEY });
+
+
+
 // Разбираем строку «от 3 шт — 399 ₽» в объект {qty, price}
 function parseBulk(text) {
   if (!text) return null;
@@ -210,18 +218,97 @@ if (cartModal && cartBtnEl) {
     renderCart();
   });
 
-  // Заказ через ВК: список покупок копируется в буфер обмена
-  document.getElementById('cartOrder').addEventListener('click', () => {
-    let text = 'Здравствуйте! Хочу заказать:\n';
-    cart.forEach((i) => {
-      const up = unitPrice(i);
-      text += '• ' + i.name + (i.vol ? ', ' + i.vol : '') +
-        ' — ' + i.qty + ' шт × ' + formatRub(up) +
-        ' = ' + formatRub(up * i.qty) + '\n';
-    });
-    text += 'Итого: ' + formatRub(cartSum());
-    if (navigator.clipboard) navigator.clipboard.writeText(text);
+   renderCart();
+}
+
+// ===== Форма оформления заказа =====
+function orderText() {
+  let text = '';
+  cart.forEach((i) => {
+    const up = unitPrice(i);
+    text += '• ' + i.name + (i.vol ? ', ' + i.vol : '') +
+      ' — ' + i.qty + ' шт × ' + formatRub(up) +
+      ' = ' + formatRub(up * i.qty) + '\n';
+  });
+  text += 'Итого: ' + formatRub(cartSum());
+  return text;
+}
+
+const orderOverlay = document.getElementById('orderOverlay');
+const cartOrderBtn = document.getElementById('cartOrder');
+
+if (orderOverlay && cartOrderBtn) {
+  let deliveryMode = 'delivery';
+
+  // Кнопка «Заказать» в корзине открывает форму
+  cartOrderBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    document.getElementById('cartModal').classList.remove('open');
+    document.getElementById('orderSummary').textContent = orderText();
+    orderOverlay.classList.add('open');
   });
 
-  renderCart();
+  document.getElementById('orderClose').addEventListener('click', () => {
+    orderOverlay.classList.remove('open');
+  });
+  orderOverlay.addEventListener('click', (ev) => {
+    if (ev.target === orderOverlay) orderOverlay.classList.remove('open');
+  });
+
+  // Переключатель Доставка / Самовывоз
+  document.querySelectorAll('.delivery-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.delivery-btn').forEach((b) =>
+        b.classList.remove('active'));
+      btn.classList.add('active');
+      deliveryMode = btn.dataset.mode;
+
+      const addr = document.getElementById('fAddress');
+      const note = document.getElementById('pickupNote');
+      if (deliveryMode === 'delivery') {
+        addr.style.display = 'block';
+        note.classList.remove('visible');
+      } else {
+        addr.style.display = 'none';
+        addr.value = '';
+        note.classList.add('visible');
+      }
+    });
+  });
+
+  // Отправка заявки на почту
+  document.getElementById('orderForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = document.getElementById('orderStatus');
+    status.textContent = 'Отправляем...';
+    status.style.color = '#cfe0cf';
+
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      name: document.getElementById('fName').value,
+      phone: document.getElementById('fPhone').value,
+      email: document.getElementById('fEmail').value,
+      delivery: deliveryMode === 'delivery' ? 'Доставка' : 'Самовывоз',
+      address: deliveryMode === 'delivery'
+        ? document.getElementById('fAddress').value
+        : 'Самовывоз: Советский пр-кт, 146, г. Никольское',
+      order: orderText(),
+      total: formatRub(cartSum())
+    }).then(() => {
+      status.textContent = 'Заявка отправлена! Мы свяжемся с вами.';
+      status.style.color = '#a8e6a3';
+      cart = [];
+      saveCart();
+      renderCart();
+      document.getElementById('orderForm').reset();
+      setTimeout(() => {
+        orderOverlay.classList.remove('open');
+        status.textContent = '';
+      }, 2500);
+    }).catch(() => {
+      status.textContent = 'Не отправилось. Напишите нам в ВК: vk.ru/im?sel=-189020645';
+      status.style.color = '#e05d5d';
+    });
+  });
 }
+

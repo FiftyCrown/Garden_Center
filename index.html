@@ -264,11 +264,43 @@
         </div>
         <a class="btn-order cart-order" id="cartOrder"
            href="https://vk.ru/im?sel=-189020645"
-           target="_blank" rel="noopener">Заказать через ВК</a>
+           target="_blank" rel="noopener">Заказать</a>
+      </div>
+       </div>
+
+    <!-- Форма оформления заказа -->
+    <div class="order-overlay" id="orderOverlay">
+      <div class="order-window">
+        <div class="order-head">
+          <h3>Оформление заказа</h3>
+          <button class="cart-close" id="orderClose">✕</button>
+        </div>
+
+        <form id="orderForm">
+          <input type="text" id="fName" placeholder="Ваше имя" required>
+          <input type="tel" id="fPhone" placeholder="Телефон" required>
+          <input type="email" id="fEmail" placeholder="Email">
+
+          <div class="delivery-toggle">
+            <button type="button" class="delivery-btn active" data-mode="delivery">Доставка</button>
+            <button type="button" class="delivery-btn" data-mode="pickup">Самовывоз</button>
+          </div>
+
+          <input type="text" id="fAddress" placeholder="Адрес доставки">
+          <p class="pickup-note" id="pickupNote">
+            Самовывоз: г. Никольское, Советский пр-кт, 146 — мы отложим заказ.
+          </p>
+
+          <div class="order-summary" id="orderSummary"></div>
+
+          <button type="submit" class="btn-order order-submit">Отправить заявку</button>
+          <p class="order-status" id="orderStatus"></p>
+        </form>
       </div>
     </div>
 
+        <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script src="script.js"></script>
-
+    
   </body>
 </html>
