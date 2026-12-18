@@ -2,6 +2,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const catalogBtn = document.getElementById('catalogBtn');
   const catalogDropdown = document.getElementById('catalogDropdown');
 
+  // Кнопки «Смотреть в каталоге» в карусели
+document.querySelectorAll('.slide-btn').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    showCategory(link.getAttribute('href'));
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+});
+
+
   // Если кнопки нет — дальше не идём, чтобы не было ошибок
   if (catalogBtn && catalogDropdown) {
     // Открытие/закрытие меню по кнопке
