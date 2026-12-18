@@ -552,7 +552,7 @@ footer {
 
 .hit-card {
   min-width: calc((100% - 45px) / 4);
-  background: #fff;
+  background: #e9f2e4;
   border-radius: 14px;
   padding: 16px;
   box-sizing: border-box;
@@ -564,8 +564,11 @@ footer {
   width: 100%;
   height: 140px;
   object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
   margin-bottom: 12px;
 }
+
 
 .hit-card h3 {
   font-size: 15px;
@@ -578,9 +581,10 @@ footer {
 .hit-price {
   font-size: 18px;
   font-weight: bold;
-  color: #1c7a1c;
+  color: #145214;
   margin-bottom: 10px;
 }
+
 
 .hit-add {
   background: #2ea44f;
