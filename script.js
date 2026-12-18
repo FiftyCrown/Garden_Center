@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
   carousel.querySelector('.next').addEventListener('click', () => { next(); restart(); });
   carousel.querySelector('.prev').addEventListener('click', () => { prev(); restart(); });
 
-  function start() { timer = setInterval(next, 3000); }
+  function start() { timer = setInterval(next, 6000); }
   function stop() { clearInterval(timer); }
   function restart() { stop(); start(); }
 
@@ -368,11 +368,37 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => { index = 0; update(); });
 });
 
-// Кнопки «В корзину» в карусели
+// Кнопки «В корзину» и клик по карточкам в карусели
 document.addEventListener('DOMContentLoaded', () => {
+
   document.querySelectorAll('.hit-add').forEach((btn) => {
     btn.addEventListener('click', () => {
-      addToCart(btn.dataset.name, btn.dataset.price);
+      const name = btn.dataset.name;
+      const price = parseInt(btn.dataset.price.replace(/\D/g, ''), 10);
+
+      const same = cart.find((i) => i.name === name && i.vol === '');
+      if (same) {
+        same.qty += 1;
+      } else {
+        cart.push({ name, vol: '', price, qty: 1, bulk: null });
+      }
+      renderCart();
+
+      btn.textContent = 'Добавлено ✓';
+      setTimeout(() => { btn.textContent = 'В корзину'; }, 900);
+    });
+  });
+
+  document.querySelectorAll('.hit-card').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('.hit-add')) return; // клик по кнопке — только корзина
+      const hash = '#grunty';
+      document.querySelectorAll('.category-section').forEach((s) =>
+        s.classList.remove('active'));
+      const target = document.querySelector(hash);
+      if (target) target.classList.add('active');
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', hash);
     });
   });
 });
