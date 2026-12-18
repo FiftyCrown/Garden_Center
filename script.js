@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
   carousel.querySelector('.next').addEventListener('click', () => { next(); restart(); });
   carousel.querySelector('.prev').addEventListener('click', () => { prev(); restart(); });
 
-  function start() { timer = setInterval(next, 6000); }
+  function start() { timer = setInterval(next,9000); }
   function stop() { clearInterval(timer); }
   function restart() { stop(); start(); }
 
