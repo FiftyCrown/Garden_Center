@@ -313,3 +313,56 @@ if (orderOverlay && cartOrderBtn) {
   });
 }
 
+// ===== Карусель «Хиты продаж» =====
+document.addEventListener('DOMContentLoaded', () => {
+  const carousel = document.getElementById('hitsCarousel');
+  if (!carousel) return;
+
+  const track = carousel.querySelector('.carousel-track');
+  const slides = carousel.querySelectorAll('.carousel-slide');
+  const dotsWrap = carousel.querySelector('.carousel-dots');
+  let current = 0;
+  let timer = null;
+
+  // точки-индикаторы
+  slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = dotsWrap.querySelectorAll('span');
+
+  function goTo(n) {
+    current = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + current * 100 + '%)';
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  carousel.querySelector('.next').addEventListener('click', () => { next(); restart(); });
+  carousel.querySelector('.prev').addEventListener('click', () => { prev(); restart(); });
+
+  // автопрокрутка каждые 3 секунды
+  function start() { timer = setInterval(next, 3000); }
+  function stop()  { clearInterval(timer); }
+  function restart() { stop(); start(); }
+
+  start();
+
+  // пауза при наведении — чтобы человек успел рассмотреть товар
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+
+  // свайп на телефоне
+  let touchX = null;
+  carousel.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  carousel.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) { dx > 0 ? prev() : next(); restart(); }
+    touchX = null;
+  });
+});
