@@ -284,17 +284,18 @@ if (orderOverlay && cartOrderBtn) {
     status.textContent = 'Отправляем...';
     status.style.color = '#cfe0cf';
 
-    emailjs.send(SERVICE_ID, TEMPLATE_ID, {
-      name: document.getElementById('fName').value,
-      phone: document.getElementById('fPhone').value,
-      email: document.getElementById('fEmail').value,
-      delivery: deliveryMode === 'delivery' ? 'Доставка' : 'Самовывоз',
-      address: deliveryMode === 'delivery'
-        ? document.getElementById('fAddress').value
-        : 'Самовывоз: Советский пр-кт, 146, г. Никольское',
-      order: orderText(),
-      total: formatRub(cartSum())
-    }).then(() => {
+   emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+  name: document.getElementById('fName').value,
+  phone: document.getElementById('fPhone').value,
+  email: document.getElementById('fEmail').value,
+  delivery: deliveryMode === 'delivery' ? 'Доставка' : 'Самовывоз',
+  address: deliveryMode === 'delivery'
+    ? document.getElementById('fAddress').value
+    : 'Самовывоз: Советский пр-кт, 146, г. Никольское',
+  order: orderText(),
+  total: formatRub(cartSum())
+})
+    .then(() => {
       status.textContent = 'Заявка отправлена! Мы свяжемся с вами.';
       status.style.color = '#a8e6a3';
       cart = [];
