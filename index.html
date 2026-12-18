@@ -7,31 +7,40 @@
     <link rel="stylesheet" href="style.css">
   </head>
 <body>
-  <header class="main-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <h1 class="header-title">Садовый Центр "Зелёный Квартал"</h1>
-        <p class="address">г. Никольское, Тосненский р-н, Советский пр-кт, 146</p>
-      </div>
-      <nav class="top-nav">
-        <a href="#about">Обо мне</a>
+ <header class="main-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <!-- Заголовок — кремовый -->
+      <h1 class="text-cream">Садовый Центр "Зелёный Квартал"</h1>
 
-        <div class="catalog-menu">
-          <button class="catalog-btn" id="catalogBtn">Каталог ▾</button>
-          <div class="catalog-dropdown" id="catalogDropdown">
-  <a href="#hvoinye">Хвойные растения</a>
-  <a href="#grunty">Грунты</a>
-  <a href="#udobreniya">Удобрения</a>
-  <a href="#plodovye">Плодовые деревья</a>
-</div>
-
-        </div>
-
-        <a href="#services">Услуги</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
+      <!-- Адрес — тоже кремовый, но отдельный класс для размера -->
+      <p class="address text-cream">
+        г. Никольское, Тосненский р-н,<br>
+        Советский пр-кт, 146
+      </p>
     </div>
-  </header>
+
+    <nav class="top-nav">
+      <!-- «Обо мне» — кремовый -->
+      <a href="#about">Обо мне</a>
+
+      <div class="catalog-menu">
+        <!-- Кнопка каталога — кремовая -->
+        <button class="catalog-btn" id="catalogBtn">Каталог ▾</button>
+        <div class="catalog-dropdown" id="catalogDropdown">
+          <a href="#hvoinye">Хвойные растения</a>
+          <a href="#grunty">Грунты</a>
+          <a href="#udobreniya">Удобрения</a>
+          <a href="#plodovye">Плодовые деревья</a>
+        </div>
+      </div>
+
+      <!-- «Услуги» и «Контакты» — тоже кремовые -->
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
 
   <div class="page-wrapper">
     <aside class="sidebar">
