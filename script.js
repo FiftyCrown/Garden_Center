@@ -62,3 +62,21 @@ document.addEventListener('DOMContentLoaded', () => {
     showCategory(window.location.hash);
   }
 });
+
+// Переключение вариантов объёма в карточках
+document.querySelectorAll('.product-card').forEach((card) => {
+  const buttons = card.querySelectorAll('.variant-btn');
+  if (buttons.length === 0) return; // обычная карточка — пропускаем
+
+  const priceEl = card.querySelector('.price');
+  const descEl = card.querySelector('.description');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      priceEl.textContent = btn.dataset.price;
+      descEl.textContent = btn.dataset.desc;
+    });
+  });
+});
