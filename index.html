@@ -6,116 +6,177 @@
     <title>Садовый Центр "Зеленый Квартал"</title>
     <link rel="stylesheet" href="style.css">
   </head>
-<body>
- <header class="main-header">
-  <div class="container header-inner">
-    <div class="brand">
-      <!-- Заголовок — кремовый -->
-      <h1 class="text-cream">Садовый Центр "Зелёный Квартал"</h1>
-
-      <!-- Адрес — тоже кремовый, но отдельный класс для размера -->
-      <p class="address text-cream">
-        г. Никольское, Тосненский р-н,<br>
-        Советский пр-кт, 146
-      </p>
-    </div>
-
-    <nav class="top-nav">
-      <!-- «Обо мне» — кремовый -->
-      <a href="#about">Обо мне</a>
-
-      <div class="catalog-menu">
-        <!-- Кнопка каталога — кремовая -->
-        <button class="catalog-btn" id="catalogBtn">Каталог ▾</button>
-        <div class="catalog-dropdown" id="catalogDropdown">
-          <a href="#hvoinye">Хвойные растения</a>
-          <a href="#grunty">Грунты</a>
-          <a href="#udobreniya">Удобрения</a>
-          <a href="#plodovye">Плодовые деревья</a>
+  <body>
+    <header class="main-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <h1 class="text-cream">Садовый Центр "Зелёный Квартал"</h1>
+          <p class="address text-cream">
+            г. Никольское, Тосненский р-н,<br>
+            Советский пр-кт, 146
+          </p>
         </div>
+
+        <nav class="top-nav">
+          <a href="#about">Обо мне</a>
+
+          <div class="catalog-menu">
+            <button class="catalog-btn" id="catalogBtn">Каталог ▾</button>
+            <div class="catalog-dropdown" id="catalogDropdown">
+              <a href="#hvoinye">Хвойные растения</a>
+              <a href="#grunty">Грунты</a>
+              <a href="#udobreniya">Удобрения</a>
+              <a href="#plodovye">Плодовые деревья</a>
+            </div>
+          </div>
+
+          <a href="#services">Услуги</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
       </div>
+    </header>
 
-      <!-- «Услуги» и «Контакты» — тоже кремовые -->
-      <a href="#services">Услуги</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-  </div>
-</header>
+    <div class="page-wrapper">
+      <aside class="sidebar"></aside>
 
-  <div class="page-wrapper">
-    <aside class="sidebar">
-    </aside>
+      <main class="main-content">
+        <div id="catalog">
+          <h2 class="text-cream">Каталог</h2>
+          <p class="catalog-hint">Выберите категорию в меню «Каталог» выше, чтобы увидеть товары.</p>
+        </div>
 
-  <main class="main-content">
- <div id="catalog">
-  <h2 class="text-cream">Каталог</h2>
-  <p class="catalog-hint">Выберите категорию в меню «Каталог» выше, чтобы увидеть товары.</p>
-</div>
+        <section id="hvoinye" class="category-section">
+          <h2>Хвойные растения</h2>
+          <div class="catalog-grid">
+            <article class="product-card">
+              <div class="card-image" style="background:#d8ecd8;">🌿</div>
+              <h3>Туя западная «Смарагд»</h3>
+              <p class="price">1 500 ₽</p>
+              <p class="description">Вечнозелёный кустарник, высота 1,5–2 м.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
 
+            <article class="product-card">
+              <div class="card-image" style="background:#d9e6d0;">🌲</div>
+              <h3>Сосна горная «Mugo»</h3>
+              <p class="price">2 200 ₽</p>
+              <p class="description">Компактная хвойная сосна для сада и рокария.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+          </div>
+        </section>
 
-  <section id="hvoinye" class="category-section">
-    <h2>Хвойные растения</h2>
-    <div class="catalog-grid">
-      <article class="product-card">
-        <div class="card-image" style="background:#d8ecd8;">🌿</div>
-        <h3>Туя западная «Смарагд»</h3>
-        <p class="price">1 500 ₽</p>
-        <p class="description">Вечнозелёный кустарник, высота 1,5–2 м.</p>
-        <button class="btn-order">Заказать</button>
-      </article>
+        <section id="grunty" class="category-section">
+          <h2>Грунты</h2>
+          <div class="catalog-grid">
 
-      <article class="product-card">
-        <div class="card-image" style="background:#d9e6d0;">🌲</div>
-        <h3>Сосна горная «Mugo»</h3>
-        <p class="price">2 200 ₽</p>
-        <p class="description">Компактная хвойная сосна для сада и рокария.</p>
-        <button class="btn-order">Заказать</button>
-      </article>
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/kislyi150.png" alt="Торфяной кислый субстрат, 150 л">
+              </div>
+              <h3>Торфяной кислый субстрат, 150 л</h3>
+              <p class="price">1 169 ₽</p>
+              <p class="price-bulk">от 3 шт — 1 029 ₽</p>
+              <p class="description">Кислый верховой торф для голубики, гортензий, хвойных и рододендронов.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/netr250.png" alt="Торфяной нейтрализованный грунт, 250 л">
+              </div>
+              <h3>Торфяной нейтрализованный грунт, 250 л</h3>
+              <p class="price">1 599 ₽</p>
+              <p class="price-bulk">от 3 шт — 1 399 ₽</p>
+              <p class="description">Готовый к применению грунт с нейтрализованной кислотностью.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/substrate.jpg" alt="Торфяной питательный субстрат, 250 л">
+              </div>
+              <h3>Торфяной питательный субстрат, 250 л</h3>
+              <p class="price">1 789 ₽</p>
+              <p class="price-bulk">от 3 шт — 1 507 ₽</p>
+              <p class="description">Обогащённый субстрат для рассады, цветов и садовых культур.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/kislyi250.png" alt="Торфяной кислый грунт, 250 л">
+              </div>
+              <h3>Торфяной кислый грунт, 250 л</h3>
+              <p class="price">1 499 ₽</p>
+              <p class="price-bulk">от 3 шт — 1 319 ₽</p>
+              <p class="description">Кислый торф для растений, любящих почву с низким pH.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/TVCvet2-5.png" alt="Грунт Terra Vita цветочная, 2,5 л">
+              </div>
+              <h3>Terra Vita цветочная, 2,5 л</h3>
+              <p class="price">89 ₽</p>
+              <p class="description">Небольшая упаковка грунта для комнатных и садовых цветов.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/TVCvet10.png" alt="Грунт Terra Vita цветочная, 10 л">
+              </div>
+              <h3>Terra Vita цветочная, 10 л</h3>
+              <p class="price">229 ₽</p>
+              <p class="description">Грунт для цветов — удобно для пересадки комнатных растений.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/TVCvet50.png" alt="Грунт Terra Vita цветочная, 50 л">
+              </div>
+              <h3>Terra Vita цветочная, 50 л</h3>
+              <p class="price">669 ₽</p>
+              <p class="description">Большая упаковка для цветов — выгоднее за литр.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+            <article class="product-card">
+              <div class="card-image">
+                <img src="Image/SCUno50.png" alt="Сад Чудес универсальный, 50 л">
+              </div>
+              <h3>Сад Чудес универсальный, 50 л</h3>
+              <p class="price">449 ₽</p>
+              <p class="price-bulk">от 3 шт — 399 ₽</p>
+              <p class="description">Универсальный грунт для большинства садовых культур.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="udobreniya" class="category-section">
+          <h2>Удобрения</h2>
+          <div class="catalog-grid">
+            <article class="product-card">
+              <div class="card-image" style="background:#e0e8dc;">🌱</div>
+              <h3>Удобрение для хвойных, 1 кг</h3>
+              <p class="price">420 ₽</p>
+              <p class="description">Весеннее питание для яркой хвои.</p>
+              <button class="btn-order">Заказать</button>
+            </article>
+          </div>
+        </section>
+      </main>
     </div>
-  </section>
 
-  <section id="grunty" class="category-section">
-    <h2>Грунты</h2>
-    <div class="catalog-grid">
-      <article class="product-card">
-        <div class="card-image" style="background:#e8e0d0;">🪣</div>
-        <h3>Грунт универсальный, 50 л</h3>
-        <p class="price">350 ₽</p>
-        <p class="description">Питательный грунт для рассады и комнатных растений.</p>
-        <button class="btn-order">Заказать</button>
-      </article>
+    <footer>
+      <p>&copy; 2027 FiftyCrown. Все права защищены.</p>
+    </footer>
 
-      <article class="product-card">
-        <div class="card-image" style="background:#d9cdb8;">🧺</div>
-        <h3>Торф верховой, 250 л</h3>
-        <p class="price">890 ₽</p>
-        <p class="description">Кислый торф для хвойных, гортензий и голубики.</p>
-        <button class="btn-order">Заказать</button>
-      </article>
-    </div>
-  </section>
-
-  <section id="udobreniya" class="category-section">
-    <h2>Удобрения</h2>
-    <div class="catalog-grid">
-      <article class="product-card">
-        <div class="card-image" style="background:#e0e8dc;">🌱</div>
-        <h3>Удобрение для хвойных, 1 кг</h3>
-        <p class="price">420 ₽</p>
-        <p class="description">Весеннее питание для яркой хвои.</p>
-        <button class="btn-order">Заказать</button>
-      </article>
-    </div>
-  </section>
-</main>
-
-
-  </div>
-
-  <footer>
-    <p>&copy; 2027 FiftyCrown. Все права защищены.</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
