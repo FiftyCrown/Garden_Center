@@ -8,21 +8,36 @@ body {
 }
 
 /* Шапка */
+/* Шапка */
 .main-header {
-  background-color: #000;
+  position: relative;
+  background-color: #22402a; /* запасной цвет */
+  background-image: url('img/backhood.jpg');
+  background-size: cover;
+  background-position: center;
   color: #fff;
   padding: 16px 0;
+  z-index: 10; /* Поднимаем шапку над остальным контентом */
 }
 
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.main-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* затемнение 45% */
+  z-index: 0; /* Затемнение лежит ПОД текстом, но НАД картинкой */
+}
 
 .header-inner {
+  position: relative;
+  z-index: 1; /* Текст и кнопки лежат поверх затемнения */
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
 }
+
 
 .brand h1 { font-size: 24px; font-weight: 700; }
 .address { color: #ccc; font-size: 14px; margin-top: 4px; }
