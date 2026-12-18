@@ -1,49 +1,64 @@
-const catalogBtn = document.getElementById('catalogBtn');
-const catalogDropdown = document.getElementById('catalogDropdown');
+document.addEventListener('DOMContentLoaded', () => {
+  const catalogBtn = document.getElementById('catalogBtn');
+  const catalogDropdown = document.getElementById('catalogDropdown');
 
-catalogBtn.addEventListener('click', function (event) {
-  event.stopPropagation();
-  catalogDropdown.classList.toggle('open');
-});
-
-document.addEventListener('click', function (event) {
-  if (!event.target.closest('.catalog-menu')) {
-    catalogDropdown.classList.remove('open');
+  // Если кнопки нет — дальше не идём, чтобы не было ошибок
+  if (!catalogBtn || !catalogDropdown) {
+    return;
   }
-});
-function showCategory(hash) {
-  // Прячем все секции каталога
-  document.querySelectorAll('.category-section').forEach(function (section) {
-    section.classList.remove('active');
+
+  // Открытие/закрытие меню по кнопке
+  catalogBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    catalogDropdown.classList.toggle('open');
   });
 
-  // Показываем секцию по якорю (#grunty -> id="grunty")
-  if (hash && hash !== '#catalog') {
-    const target = document.querySelector(hash);
-    if (target && target.classList.contains('category-section')) {
-      target.classList.add('active');
+  // Закрытие меню при клике вне него
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.catalog-menu')) {
+      catalogDropdown.classList.remove('open');
+    }
+  });
+
+  // Логика показа категории по якорю
+  function showCategory(hash) {
+    // Убираем активный класс у всех секций
+    document.querySelectorAll('.category-section').forEach((section) => {
+      section.classList.remove('active');
+    });
+
+    // Если есть хэш и это не просто #catalog — показываем нужную секцию
+    if (hash && hash !== '#catalog') {
+      const target = document.querySelector(hash);
+      if (target && target.classList.contains('category-section')) {
+        target.classList.add('active');
+      }
+    }
+
+    // Плавно скроллим к блоку «Каталог»
+    const catalogAnchor = document.querySelector('#catalog');
+    if (catalogAnchor) {
+      catalogAnchor.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
-  // Прокручиваем страницу к началу каталога
-  const catalogAnchor = document.querySelector('#catalog');
-  if (catalogAnchor) {
-    catalogAnchor.scrollIntoView({ behavior: 'smooth' });
-  }
-}
+  // Обработчики для ссылок внутри выпадающего меню
+  document.querySelectorAll('.catalog-dropdown a').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault(); // отменяем стандартный переход
+      const hash = link.getAttribute('href');
+      showCategory(hash);
 
-// Клик по ссылкам в выпадающем меню
-document.querySelectorAll('.catalog-dropdown a').forEach(function (link) {
-  link.addEventListener('click', function (event) {
-    event.preventDefault(); // отменяем обычный прыжок по якорю
-    const hash = link.getAttribute('href');
-    showCategory(hash);
-    history.replaceState(null, '', hash); // чтобы ссылка обновилась в адресной строке
-    document.getElementById('catalogDropdown').classList.remove('open');
+      // Обновляем URL без перезагрузки
+      history.replaceState(null, '', hash);
+
+      // Закрываем меню после выбора категории
+      catalogDropdown.classList.remove('open');
+    });
   });
-});
 
-// Если страница открыта сразу с якорем (например, ?v=2#grunty)
-if (window.location.hash) {
-  showCategory(window.location.hash);
-}
+  // Обработка якоря при загрузке страницы (например, открыли сайт сразу с #grunty)
+  if (window.location.hash) {
+    showCategory(window.location.hash);
+  }
+});
