@@ -36,7 +36,7 @@
       </div>
     </header>
 
-  <!-- ===== Хиты продаж ===== -->
+ <!-- ===== Хиты продаж ===== -->
 <section class="hits-section">
   <h2 class="hits-title">Хиты продаж</h2>
   <div class="hits-carousel" id="hitsCarousel">
@@ -47,58 +47,91 @@
 
         <div class="hit-card">
           <img src="img/substrate.jpg" alt="Торфяной питательный субстрат, 250 л">
-          <h3>Торфяной питательный субстрат, 250 л</h3>
-          <p class="hit-price">1 789 ₽</p>
-          <button class="hit-add" data-name="Торфяной питательный субстрат, 250 л" data-price="1 789 ₽">В корзину</button>
+          <h3>Торфяной питательный субстрат</h3>
+          <p class="hit-price" data-vol="250 л">1 789 ₽</p>
+          <p class="hit-bulk"></p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/netr250.png" alt="Торфяной нейтрализованный грунт, 250 л">
-          <h3>Торфяной нейтрализованный грунт, 250 л</h3>
-          <p class="hit-price">1 599 ₽</p>
-          <button class="hit-add" data-name="Торфяной нейтрализованный грунт, 250 л" data-price="1 599 ₽">В корзину</button>
+          <h3>Торфяной нейтрализованный грунт</h3>
+          <p class="hit-price" data-vol="250 л">1 599 ₽</p>
+          <p class="hit-bulk">от 3 шт — 1 399 ₽</p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/kisly150.png" alt="Торфяной кислый субстрат, 150 л">
-          <h3>Торфяной кислый субстрат, 150 л</h3>
-          <p class="hit-price">1 169 ₽</p>
-          <button class="hit-add" data-name="Торфяной кислый субстрат, 150 л" data-price="1 169 ₽">В корзину</button>
+          <h3>Торфяной кислый субстрат</h3>
+          <p class="hit-price" data-vol="150 л">1 169 ₽</p>
+          <p class="hit-bulk"></p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/kisly250.png" alt="Торфяной кислый грунт, 250 л">
-          <h3>Торфяной кислый грунт, 250 л</h3>
-          <p class="hit-price">1 499 ₽</p>
-          <button class="hit-add" data-name="Торфяной кислый грунт, 250 л" data-price="1 499 ₽">В корзину</button>
+          <h3>Торфяной кислый грунт</h3>
+          <p class="hit-price" data-vol="250 л">1 499 ₽</p>
+          <p class="hit-bulk">от 3 шт — 1 319 ₽</p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/TVCvet2-5.png" alt="Terra Vita цветочная">
           <h3>Terra Vita цветочная</h3>
-          <p class="hit-price">89 ₽</p>
-          <button class="hit-add" data-name="Terra Vita цветочная" data-price="89 ₽">В корзину</button>
+          <div class="hit-variants">
+            <button class="hit-variant" data-vol="2,5 л" data-price="89 ₽">2,5 л</button>
+            <button class="hit-variant" data-vol="10 л" data-price="229 ₽">10 л</button>
+            <button class="hit-variant active" data-vol="50 л" data-price="669 ₽" data-bulk="от 3 шт — 589 ₽">50 л</button>
+          </div>
+          <p class="hit-price">669 ₽</p>
+          <p class="hit-bulk">от 3 шт — 589 ₽</p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/SCUno50.png" alt="Сад Чудес универсальный">
           <h3>Сад Чудес универсальный</h3>
+          <div class="hit-variants">
+            <button class="hit-variant" data-vol="2,5 л" data-price="75 ₽">2,5 л</button>
+            <button class="hit-variant" data-vol="5 л" data-price="99 ₽">5 л</button>
+            <button class="hit-variant" data-vol="10 л" data-price="159 ₽">10 л</button>
+            <button class="hit-variant" data-vol="25 л" data-price="289 ₽">25 л</button>
+            <button class="hit-variant active" data-vol="50 л" data-price="449 ₽" data-bulk="от 3 шт — 399 ₽">50 л</button>
+          </div>
           <p class="hit-price">449 ₽</p>
-          <button class="hit-add" data-name="Сад Чудес универсальный, 50 л" data-price="449 ₽">В корзину</button>
+          <p class="hit-bulk">от 3 шт — 399 ₽</p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/TNUno.png" alt="Грунт Терранова">
           <h3>Терранова универсальный</h3>
+          <div class="hit-variants">
+            <button class="hit-variant" data-vol="2,5 л" data-price="109 ₽">2,5 л</button>
+            <button class="hit-variant" data-vol="5 л" data-price="159 ₽">5 л</button>
+            <button class="hit-variant" data-vol="10 л" data-price="259 ₽">10 л</button>
+            <button class="hit-variant" data-vol="25 л" data-price="479 ₽">25 л</button>
+            <button class="hit-variant active" data-vol="50 л" data-price="779 ₽" data-bulk="от 3 шт — 689 ₽">50 л</button>
+          </div>
           <p class="hit-price">779 ₽</p>
-          <button class="hit-add" data-name="Терранова, 50 л" data-price="779 ₽">В корзину</button>
+          <p class="hit-bulk">от 3 шт — 689 ₽</p>
+          <button class="hit-add">В корзину</button>
         </div>
 
         <div class="hit-card">
           <img src="img/IdealUno.png" alt="Идеал универсальный">
           <h3>Идеал универсальный</h3>
+          <div class="hit-variants">
+            <button class="hit-variant" data-vol="5 л" data-price="109 ₽">5 л</button>
+            <button class="hit-variant" data-vol="10 л" data-price="199 ₽">10 л</button>
+            <button class="hit-variant" data-vol="25 л" data-price="329 ₽">25 л</button>
+            <button class="hit-variant active" data-vol="50 л" data-price="449 ₽" data-bulk="от 3 шт — 399 ₽">50 л</button>
+          </div>
           <p class="hit-price">449 ₽</p>
-          <button class="hit-add" data-name="Идеал универсальный, 50 л" data-price="449 ₽">В корзину</button>
+          <p class="hit-bulk">от 3 шт — 399 ₽</p>
+          <button class="hit-add">В корзину</button>
         </div>
 
       </div>
@@ -107,6 +140,7 @@
     <button class="hits-arrow next" aria-label="Вперёд">&#10095;</button>
   </div>
 </section>
+
 
     <div class="page-wrapper">
       <aside class="sidebar"></aside>

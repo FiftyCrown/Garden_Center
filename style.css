@@ -637,3 +637,42 @@ footer {
   .hits-arrow.prev { left: 6px; }
   .hits-arrow.next { right: 6px; }
 }
+
+/* Объёмы и акция в карточках карусели */
+.hit-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.hit-variant {
+  background: #fff;
+  border: 1px solid #9fc39f;
+  color: #145214;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.hit-variant.active {
+  background: #2ea44f;
+  border-color: #2ea44f;
+  color: #fff;
+}
+
+.hit-bulk {
+  font-size: 12px;
+  color: #145214;
+  background: #d7ecd2;
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.hit-card .hit-bulk:empty {
+  display: none;
+}

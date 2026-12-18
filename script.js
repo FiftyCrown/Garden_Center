@@ -368,19 +368,56 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => { index = 0; update(); });
 });
 
-// Кнопки «В корзину» и клик по карточкам в карусели
+// Карусель: объёмы, корзина и переход в каталог
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Переключение объёма в карточках карусели
+  document.querySelectorAll('.hit-card').forEach((card) => {
+    const variants = card.querySelectorAll('.hit-variant');
+    if (variants.length === 0) return; // фиксированный объём — нечего переключать
+
+    const priceEl = card.querySelector('.hit-price');
+    const bulkEl = card.querySelector('.hit-bulk');
+
+    variants.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        variants.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        priceEl.textContent = btn.dataset.price;
+        bulkEl.textContent = btn.dataset.bulk || '';
+      });
+    });
+  });
+
+  // «В корзину» в карусели
   document.querySelectorAll('.hit-add').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const name = btn.dataset.name;
-      const price = parseInt(btn.dataset.price.replace(/\D/g, ''), 10);
+      const card = btn.closest('.hit-card');
+      const name = card.querySelector('h3').textContent;
 
-      const same = cart.find((i) => i.name === name && i.vol === '');
+      const volBtn = card.querySelector('.hit-variant.active');
+      let vol, priceText, bulkText;
+
+      if (volBtn) {
+        vol = volBtn.dataset.vol;
+        priceText = volBtn.dataset.price;
+        bulkText = volBtn.dataset.bulk || '';
+      } else {
+        const priceEl = card.querySelector('.hit-price');
+        vol = priceEl.dataset.vol || '';
+        priceText = priceEl.textContent;
+        bulkText = card.querySelector('.hit-bulk').textContent;
+      }
+
+      const price = parseInt(priceText.replace(/\D/g, ''), 10);
+      const bulk = parseBulk(bulkText);
+
+      const same = cart.find((i) => i.name === name && i.vol === vol);
       if (same) {
         same.qty += 1;
+        if (bulk) same.bulk = bulk;
       } else {
-        cart.push({ name, vol: '', price, qty: 1, bulk: null });
+        cart.push({ name, vol, price, qty: 1, bulk });
       }
       renderCart();
 
@@ -389,9 +426,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Клик по карточке (но не по кнопкам) открывает «Грунты»
   document.querySelectorAll('.hit-card').forEach((card) => {
     card.addEventListener('click', (event) => {
-      if (event.target.closest('.hit-add')) return; // клик по кнопке — только корзина
+      if (event.target.closest('.hit-add') || event.target.closest('.hit-variant')) return;
       const hash = '#grunty';
       document.querySelectorAll('.category-section').forEach((s) =>
         s.classList.remove('active'));
