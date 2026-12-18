@@ -82,8 +82,22 @@ document.querySelectorAll('.product-card').forEach((card) => {
 const CART_VK_URL = 'https://vk.ru/im?sel=-189020645';
 let cart = JSON.parse(localStorage.getItem('gardenCart') || '[]');
 
+// Разбираем строку «от 3 шт — 399 ₽» в объект {qty, price}
+function parseBulk(text) {
+  if (!text) return null;
+  const m = text.match(/от\s*(\d+)\s*шт\s*—\s*([\d\s]+)\s*₽/);
+  if (!m) return null;
+  return { qty: Number(m[1]), price: Number(m[2].replace(/\s/g, '')) };
+}
+
 function saveCart() {
   localStorage.setItem('gardenCart', JSON.stringify(cart));
+}
+
+// Цена за штуку с учётом акции «от N шт»
+function unitPrice(item) {
+  if (item.bulk && item.qty >= item.bulk.qty) return item.bulk.price;
+  return item.price;
 }
 
 function cartCount() {
@@ -91,7 +105,7 @@ function cartCount() {
 }
 
 function cartSum() {
-  return cart.reduce((s, i) => s + i.price * i.qty, 0);
+  return cart.reduce((s, i) => s + unitPrice(i) * i.qty, 0);
 }
 
 function formatRub(n) {
@@ -108,17 +122,22 @@ function renderCart() {
   emptyEl.style.display = cart.length === 0 ? 'block' : 'none';
 
   cart.forEach((item, idx) => {
+    const up = unitPrice(item);
     const row = document.createElement('div');
     row.className = 'cart-item';
     row.innerHTML =
       '<div class="cart-item-info"><strong>' + item.name + '</strong>' +
-      '<span>' + item.vol + '</span></div>' +
+      '<span>' + item.vol +
+      (up < item.price
+        ? ' · по акции ' + formatRub(up) + '/шт'
+        : '') +
+      '</span></div>' +
       '<div class="cart-item-controls">' +
       '<button class="qty-btn" data-idx="' + idx + '" data-d="-1">−</button>' +
       '<span>' + item.qty + '</span>' +
       '<button class="qty-btn" data-idx="' + idx + '" data-d="1">+</button>' +
       '</div>' +
-      '<div class="cart-item-price">' + formatRub(item.price * item.qty) + '</div>';
+      '<div class="cart-item-price">' + formatRub(up * item.qty) + '</div>';
     itemsEl.appendChild(row);
   });
 
@@ -138,22 +157,25 @@ document.querySelectorAll('.product-card').forEach((card) => {
   orderBtn.addEventListener('click', () => {
     const name = card.querySelector('h3').textContent;
     const volBtn = card.querySelector('.variant-btn.active');
-    let vol, price;
+    let vol, price, bulk;
 
     if (volBtn) {
       vol = volBtn.textContent;
       price = parseInt(volBtn.dataset.price.replace(/\D/g, ''), 10);
+      bulk = parseBulk(volBtn.dataset.bulk);
     } else {
       const m = name.match(/(\d+[,\d]*\s*л)/);
       vol = m ? m[1] : '';
       price = parseInt(card.querySelector('.price').textContent.replace(/\D/g, ''), 10);
+      bulk = parseBulk((card.querySelector('.price-bulk') || {}).textContent);
     }
 
     const same = cart.find((i) => i.name === name && i.vol === vol);
     if (same) {
       same.qty += 1;
+      if (bulk) same.bulk = bulk;
     } else {
-      cart.push({ name, vol, price, qty: 1 });
+      cart.push({ name, vol, price, qty: 1, bulk });
     }
 
     renderCart();
@@ -192,9 +214,10 @@ if (cartModal && cartBtnEl) {
   document.getElementById('cartOrder').addEventListener('click', () => {
     let text = 'Здравствуйте! Хочу заказать:\n';
     cart.forEach((i) => {
+      const up = unitPrice(i);
       text += '• ' + i.name + (i.vol ? ', ' + i.vol : '') +
-        ' — ' + i.qty + ' шт × ' + formatRub(i.price) +
-        ' = ' + formatRub(i.price * i.qty) + '\n';
+        ' — ' + i.qty + ' шт × ' + formatRub(up) +
+        ' = ' + formatRub(up * i.qty) + '\n';
     });
     text += 'Итого: ' + formatRub(cartSum());
     if (navigator.clipboard) navigator.clipboard.writeText(text);
