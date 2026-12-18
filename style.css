@@ -40,6 +40,12 @@ body {
 
 
 .brand h1 { font-size: 24px; font-weight: 700; }
+.header-title {
+  color: #c75f3e;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 .address { color: #ccc; font-size: 14px; margin-top: 4px; }
 
 .top-nav {
