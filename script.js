@@ -86,3 +86,9 @@ document.querySelectorAll('.product-card').forEach((card) => {
     });
   });
 });
+// Кнопка «Заказать» — переход в личку ВК
+document.querySelectorAll('.btn-order').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    window.open('https://vk.ru/im?sel=-189020645', '_blank');
+  });
+});
