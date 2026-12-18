@@ -77,6 +77,12 @@ document.querySelectorAll('.product-card').forEach((card) => {
       btn.classList.add('active');
       priceEl.textContent = btn.dataset.price;
       descEl.textContent = btn.dataset.desc;
+            const bulkEl = card.querySelector('.bulk-note');
+      if (bulkEl) {
+        bulkEl.textContent = btn.dataset.bulk || '';
+        bulkEl.style.display = btn.dataset.bulk ? 'block' : 'none';
+      }
+
     });
   });
 });
