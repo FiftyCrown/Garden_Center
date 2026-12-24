@@ -166,6 +166,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 /* Карточка товара */
@@ -692,4 +693,10 @@ footer {
 
 .cart-clear:hover {
   background: #f0f5ef;
+}
+
+
+.product-card .btn-order,
+.hit-card .hit-add {
+  margin-top: auto;
 }
