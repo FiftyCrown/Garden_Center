@@ -50,6 +50,8 @@
 
           <a href="#services">Услуги</a>
           <a href="#contacts">Контакты</a>
+                    <button class="catalog-btn" id="authBtn">Кабинет</button>
+
         </nav>
 
       </div>
@@ -903,7 +905,7 @@
       </div>
     </div>
 
-    
+
     <!-- Форма оформления заказа -->
     <div class="order-overlay" id="orderOverlay">
       <div class="order-window">
@@ -932,6 +934,43 @@
           <button type="submit" class="btn-order order-submit">Отправить заявку</button>
           <p class="order-status" id="orderStatus"></p>
         </form>
+      </div>
+    </div>
+    <!-- Вход и регистрация -->
+    <div class="order-overlay" id="authOverlay">
+      <div class="order-window">
+        <div class="order-head">
+          <h3 id="authTitle">Вход</h3>
+          <button class="cart-close" id="authClose">✕</button>
+        </div>
+
+        <form id="authForm">
+          <input type="text" id="aName" placeholder="Ваше имя" style="display:none">
+          <input type="tel" id="aPhone" placeholder="Телефон" required>
+          <input type="email" id="aEmail" placeholder="Email" style="display:none">
+          <input type="password" id="aPass" placeholder="Пароль" required>
+
+          <button type="submit" class="btn-order order-submit" id="authSubmit">Войти</button>
+          <button type="button" class="link-btn" id="authSwitch">
+            Нет аккаунта? Зарегистрируйтесь
+          </button>
+          <p class="order-status" id="authStatus"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Личный кабинет -->
+    <div class="order-overlay" id="profileOverlay">
+      <div class="order-window">
+        <div class="order-head">
+          <h3>Личный кабинет</h3>
+          <button class="cart-close" id="profileClose">✕</button>
+        </div>
+
+        <p id="profileGreeting" class="profile-greeting"></p>
+        <div class="profile-stats" id="profileStats"></div>
+        <div id="profileOrders"></div>
+        <button class="cart-clear" id="logoutBtn">Выйти</button>
       </div>
     </div>
 

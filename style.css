@@ -1070,3 +1070,56 @@ footer {
   margin-top: 10px;
   color: #a8e6a3;
 }
+
+/* ===== Личный кабинет ===== */
+.link-btn {
+  background: none;
+  border: none;
+  color: #a8e6a3;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
+.link-btn:hover {
+  color: #d4f5d4;
+}
+
+.profile-greeting {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.profile-stats {
+  background: #22402a;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.profile-stats strong {
+  color: #a8e6a3;
+}
+
+.order-entry {
+  background: #22402a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #dcd0c0;
+}
+
+.order-entry strong {
+  color: #eaf2ea;
+}
+
+.order-entry .order-total {
+  color: #a8e6a3;
+  font-weight: 700;
+}

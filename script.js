@@ -332,6 +332,20 @@ if (orderOverlay && cartOrderBtn) {
     .then(() => {
       status.textContent = 'Заявка отправлена! Мы свяжемся с вами.';
       status.style.color = '#a8e6a3';
+            const user = getCurrentUser();
+      if (user) {
+        const users = getUsers();
+        const u = users.find((x) => x.phone === user.phone);
+        u.orders = u.orders || [];
+        u.orders.push({
+          date: new Date().toLocaleDateString('ru-RU'),
+          items: cart.map((i) =>
+            i.name + (i.vol ? ', ' + i.vol : '') + ' × ' + i.qty).join('; '),
+          total: cartSum()
+        });
+        saveUsers(users);
+      }
+
       cart = [];
       saveCart();
       renderCart();
@@ -571,4 +585,156 @@ if (wheelOverlay && wheelBtnEl && reelTrack) {
       '<br>Код купона: <strong>' + code + '</strong>';
     wheelSpinBtn.textContent = 'Приходи завтра';
   });
+}
+
+// ===== Личный кабинет =====
+function getUsers() {
+  return JSON.parse(localStorage.getItem('gardenUsers') || '[]');
+}
+
+function saveUsers(users) {
+  localStorage.setItem('gardenUsers', JSON.stringify(users));
+}
+
+function getCurrentUser() {
+  const phone = localStorage.getItem('gardenUser');
+  if (!phone) return null;
+  return getUsers().find((u) => u.phone === phone) || null;
+}
+
+function encodePass(p) {
+  // не настоящая защита — просто не храним пароль открытым текстом
+  return btoa(unescape(encodeURIComponent(p)));
+}
+
+function updateAuthBtn() {
+  const btn = document.getElementById('authBtn');
+  if (!btn) return;
+  const user = getCurrentUser();
+  btn.textContent = user ? user.name : 'Кабинет';
+}
+
+const authOverlay = document.getElementById('authOverlay');
+const profileOverlay = document.getElementById('profileOverlay');
+
+if (authOverlay && profileOverlay) {
+  let authMode = 'login';
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    document.getElementById('aName').style.display = mode === 'register' ? 'block' : 'none';
+    document.getElementById('aEmail').style.display = mode === 'register' ? 'block' : 'none';
+    document.getElementById('authSubmit').textContent = mode === 'register' ? 'Зарегистрироваться' : 'Войти';
+    document.getElementById('authSwitch').textContent =
+      mode === 'register' ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрируйтесь';
+    document.getElementById('authTitle').textContent = mode === 'register' ? 'Регистрация' : 'Вход';
+    document.getElementById('authStatus').textContent = '';
+  }
+
+  document.getElementById('authBtn').addEventListener('click', () => {
+    if (getCurrentUser()) {
+      renderProfile();
+      profileOverlay.classList.add('open');
+    } else {
+      setAuthMode('login');
+      authOverlay.classList.add('open');
+    }
+  });
+
+  document.getElementById('authClose').addEventListener('click', () => {
+    authOverlay.classList.remove('open');
+  });
+  authOverlay.addEventListener('click', (ev) => {
+    if (ev.target === authOverlay) authOverlay.classList.remove('open');
+  });
+
+  document.getElementById('authSwitch').addEventListener('click', () => {
+    setAuthMode(authMode === 'login' ? 'register' : 'login');
+  });
+
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = document.getElementById('authStatus');
+    const phone = document.getElementById('aPhone').value.trim();
+    const pass = encodePass(document.getElementById('aPass').value);
+    const users = getUsers();
+
+    if (authMode === 'register') {
+      if (users.some((u) => u.phone === phone)) {
+        status.textContent = 'Такой телефон уже зарегистрирован. Войдите.';
+        status.style.color = '#e05d5d';
+        return;
+      }
+      const user = {
+        name: document.getElementById('aName').value.trim(),
+        phone: phone,
+        email: document.getElementById('aEmail').value.trim(),
+        pass: pass,
+        orders: []
+      };
+      users.push(user);
+      saveUsers(users);
+      localStorage.setItem('gardenUser', phone);
+      authOverlay.classList.remove('open');
+      document.getElementById('authForm').reset();
+      updateAuthBtn();
+      renderProfile();
+      profileOverlay.classList.add('open');
+    } else {
+      const user = users.find((u) => u.phone === phone);
+      if (!user || user.pass !== pass) {
+        status.textContent = 'Неверный телефон или пароль.';
+        status.style.color = '#e05d5d';
+        return;
+      }
+      localStorage.setItem('gardenUser', phone);
+      authOverlay.classList.remove('open');
+      document.getElementById('authForm').reset();
+      updateAuthBtn();
+      renderProfile();
+      profileOverlay.classList.add('open');
+    }
+  });
+
+  document.getElementById('profileClose').addEventListener('click', () => {
+    profileOverlay.classList.remove('open');
+  });
+  profileOverlay.addEventListener('click', (ev) => {
+    if (ev.target === profileOverlay) profileOverlay.classList.remove('open');
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('gardenUser');
+    updateAuthBtn();
+    profileOverlay.classList.remove('open');
+  });
+
+  function renderProfile() {
+    const user = getCurrentUser();
+    if (!user) return;
+    document.getElementById('profileGreeting').textContent = 'Привет, ' + user.name + '!';
+
+    const orders = user.orders || [];
+    const totalSum = orders.reduce((s, o) => s + o.total, 0);
+    document.getElementById('profileStats').innerHTML =
+      '<span>Заказов: <strong>' + orders.length + '</strong></span>' +
+      '<span>Всего покупок: <strong>' + formatRub(totalSum) + '</strong></span>';
+
+    const ordersEl = document.getElementById('profileOrders');
+    ordersEl.innerHTML = '';
+    if (orders.length === 0) {
+      ordersEl.innerHTML = '<p class="cart-empty">Заказов пока нет. Загляните в каталог!</p>';
+    } else {
+      orders.slice().reverse().forEach((o) => {
+        const div = document.createElement('div');
+        div.className = 'order-entry';
+        div.innerHTML =
+          '<strong>' + o.date + '</strong><br>' + o.items +
+          '<br><span class="order-total">Итого: ' + formatRub(o.total) + '</span>';
+        ordersEl.appendChild(div);
+      });
+    }
+  }
+
+  updateAuthBtn();
 }
