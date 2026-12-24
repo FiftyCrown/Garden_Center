@@ -160,6 +160,15 @@ body {
 .category-section.active {
   display: block;
 }
+/* обёртка «Удобрения»: видна, если активна она сама или любая её вложенная секция */
+.category-section:has(.category-section.active) {
+  display: block;
+}
+/* когда активна обёртка «Все удобрения» — показываем всё её содержимое */
+.category-section.active .category-section {
+  display: block;
+}
+
 
 /* Сетка товаров */
 .catalog-grid {
