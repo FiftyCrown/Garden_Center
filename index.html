@@ -20,15 +20,21 @@
         <nav class="top-nav">
           <a href="#about">Обо мне</a>
 
-          <div class="catalog-menu">
-            <button class="catalog-btn" id="catalogBtn">Каталог ▾</button>
-            <div class="catalog-dropdown" id="catalogDropdown">
+                      <div class="catalog-dropdown" id="catalogDropdown">
               <a href="#hvoinye">Хвойные растения</a>
               <a href="#grunty">Грунты</a>
-              <a href="#udobreniya">Удобрения</a>
+
+              <div class="has-sub">
+                <button class="sub-toggle" type="button">Удобрения <span class="sub-arrow">▸</span></button>
+                <div class="sub-dropdown">
+                  <a href="#udobreniya">Все удобрения</a>
+                  <a href="#zhidkie-udobreniya">Жидкие удобрения</a>
+                </div>
+              </div>
+
               <a href="#plodovye">Плодовые деревья</a>
             </div>
-          </div>
+
 
           <a href="#services">Услуги</a>
           <a href="#contacts">Контакты</a>
@@ -537,6 +543,13 @@
             </article>
           </div>
         </section>
+                <section id="zhidkie-udobreniya" class="category-section">
+          <h2>Жидкие удобрения</h2>
+          <div class="catalog-grid">
+            <!-- сюда вставим карточки жидких удобрений -->
+          </div>
+        </section>
+
       </main>
     </div>
 
