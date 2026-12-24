@@ -448,3 +448,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.variant');
+  if (!btn) return;
+
+  const card = btn.closest('.product-card');
+  if (!card) return;
+
+  card.querySelectorAll('.variant').forEach(v => v.classList.remove('active'));
+  btn.classList.add('active');
+  card.querySelector('.price').textContent = btn.dataset.price;
+});
