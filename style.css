@@ -911,3 +911,162 @@ footer {
   margin-top: 10px;
   color: #a8e6a3;
 }
+
+/* ===== Рулетка скидок ===== */
+.wheel-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #f0c46a;
+  color: #2b3e30;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.wheel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.wheel-overlay.open {
+  display: flex;
+}
+
+.wheel-window {
+  width: min(420px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #2b3e30;
+  border-radius: 12px;
+  padding: 20px;
+  color: #eaf2ea;
+}
+
+.wheel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.wheel-hint {
+  font-size: 13px;
+  color: #dcd0c0;
+  margin-bottom: 4px;
+}
+
+.reel-frame {
+  position: relative;
+  height: 150px;
+  margin: 14px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #22402a;
+  border: 2px solid rgba(168, 230, 163, 0.35);
+}
+
+.reel {
+  transition: transform 3.2s cubic-bezier(0.12, 0.85, 0.1, 1);
+}
+
+.reel-card {
+  height: 150px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+}
+
+.reel-card:nth-child(odd) {
+  background: linear-gradient(135deg, #2f4a35, #3a5c41);
+}
+
+.reel-card:nth-child(even) {
+  background: linear-gradient(135deg, #3a5c41, #2f4a35);
+}
+
+.reel-icon {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(240, 196, 106, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.reel-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #eaf2ea;
+}
+
+.reel-sub {
+  font-size: 13px;
+  color: #dcd0c0;
+  margin-top: 4px;
+}
+
+.reel-card.win {
+  animation: win-pulse 1.2s ease-in-out 2;
+  box-shadow: inset 0 0 0 3px #f0c46a;
+}
+
+@keyframes win-pulse {
+  50% { background-color: rgba(240, 196, 106, 0.25); }
+}
+
+.reel-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(34, 64, 42, 0.85),
+    rgba(34, 64, 42, 0) 30%,
+    rgba(34, 64, 42, 0) 70%,
+    rgba(34, 64, 42, 0.85)
+  );
+}
+
+.reel-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #f0c46a;
+  z-index: 2;
+}
+
+.reel-marker.top { top: 0; }
+.reel-marker.bottom { bottom: 0; }
+
+.wheel-spin {
+  width: 100%;
+}
+
+.wheel-spin:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.wheel-result {
+  min-height: 22px;
+  text-align: center;
+  margin-top: 10px;
+  color: #a8e6a3;
+}

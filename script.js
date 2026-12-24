@@ -492,20 +492,38 @@ const WHEEL_PRIZES = [
   { icon: '🍀', title: '−15%', sub: 'при покупке от 15 000 ₽ (редкий)' }
 ];
 
-
+const REEL_CARD_H = 150;
 const wheelOverlay = document.getElementById('wheelOverlay');
 const wheelBtnEl = document.getElementById('wheelBtn');
-const wheelDisc = document.getElementById('wheelDisc');
 const wheelSpinBtn = document.getElementById('wheelSpin');
 const wheelResult = document.getElementById('wheelResult');
+const reelTrack = document.getElementById('reelTrack');
 
-if (wheelOverlay && wheelBtnEl) {
+(function buildReel() {
+  for (let rep = 0; rep < 4; rep++) {
+    WHEEL_PRIZES.forEach((p) => {
+      const card = document.createElement('div');
+      card.className = 'reel-card';
+      card.innerHTML =
+        '<div class="reel-icon">' + p.icon + '</div>' +
+        '<div><div class="reel-title">' + p.title + '</div>' +
+        '<div class="reel-sub">' + p.sub + '</div></div>';
+      reelTrack.appendChild(card);
+    });
+  }
+})();
+
+if (wheelOverlay && wheelBtnEl && reelTrack) {
   wheelBtnEl.addEventListener('click', () => {
     const today = new Date().toISOString().slice(0, 10);
     if (localStorage.getItem('wheelSpinDate') === today) {
       wheelSpinBtn.disabled = true;
       wheelSpinBtn.textContent = 'Приходи завтра';
-      wheelResult.textContent = 'Ты уже крутил рулетку сегодня.';
+      const code = localStorage.getItem('wheelCoupon');
+      wheelResult.innerHTML = code
+        ? 'Твой купон на сегодня: <strong>' + code + '</strong> — ' +
+          localStorage.getItem('wheelCouponText')
+        : 'Ты уже крутил рулетку сегодня.';
     } else {
       wheelSpinBtn.disabled = false;
       wheelSpinBtn.textContent = 'Крутить!';
@@ -524,24 +542,33 @@ if (wheelOverlay && wheelBtnEl) {
   wheelSpinBtn.addEventListener('click', () => {
     if (wheelSpinBtn.disabled) return;
     wheelSpinBtn.disabled = true;
+    wheelResult.textContent = '';
+    reelTrack.querySelectorAll('.reel-card.win').forEach((c) => c.classList.remove('win'));
 
-    const sector = Math.floor(Math.random() * WHEEL_PRIZES.length);
-    const center = sector * 60 + 30;
-    const current = parseInt(wheelDisc.dataset.rot || '0', 10);
-    const target = current - (current % 360) + 360 * 5 + (360 - center);
-    wheelDisc.dataset.rot = String(target);
-    wheelDisc.style.transform = 'rotate(' + target + 'deg)';
+    const prizeIdx = Math.floor(Math.random() * WHEEL_PRIZES.length);
+    let target = parseInt(reelTrack.dataset.idx || '0', 10) + 1;
+    while (target % WHEEL_PRIZES.length !== prizeIdx) target++;
+    target += WHEEL_PRIZES.length;
+    reelTrack.dataset.idx = String(target);
+    reelTrack.style.transform = 'translateY(-' + target * REEL_CARD_H + 'px)';
+    reelTrack.dataset.spinning = '1';
+  });
 
-    wheelDisc.addEventListener('transitionend', function handler() {
-      wheelDisc.removeEventListener('transitionend', handler);
+  reelTrack.addEventListener('transitionend', () => {
+    if (reelTrack.dataset.spinning !== '1') return;
+    reelTrack.dataset.spinning = '0';
 
-      const prize = WHEEL_PRIZES[sector];
-      const code = 'SK-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      localStorage.setItem('wheelCoupon', code);
-      localStorage.setItem('wheelCouponText', prize.text);
-      localStorage.setItem('wheelSpinDate', new Date().toISOString().slice(0, 10));
+    const idx = parseInt(reelTrack.dataset.idx, 10);
+    const prize = WHEEL_PRIZES[idx % WHEEL_PRIZES.length];
+    reelTrack.children[idx].classList.add('win');
 
-      wheelResult.textContent = '🎉 ' + prize.text + '. Код купона: ' + code;
-    });
+    const code = 'SK-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    localStorage.setItem('wheelCoupon', code);
+    localStorage.setItem('wheelCouponText', prize.title + ' ' + prize.sub);
+    localStorage.setItem('wheelSpinDate', new Date().toISOString().slice(0, 10));
+
+    wheelResult.innerHTML = '🎉 <strong>' + prize.title + '</strong> — ' + prize.sub +
+      '<br>Код купона: <strong>' + code + '</strong>';
+    wheelSpinBtn.textContent = 'Приходи завтра';
   });
 }
