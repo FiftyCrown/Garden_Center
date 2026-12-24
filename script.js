@@ -259,6 +259,12 @@ function orderText() {
       ' = ' + formatRub(up * i.qty) + '\n';
   });
   text += 'Итого: ' + formatRub(cartSum());
+    const couponCode = localStorage.getItem('wheelCoupon');
+  if (couponCode) {
+    text += '\nКупон из рулетки: ' + couponCode +
+      ' (' + localStorage.getItem('wheelCouponText') + ')';
+  }
+
   return text;
 }
 
@@ -470,3 +476,66 @@ document.addEventListener('click', (e) => {
   btn.classList.add('active');
   card.querySelector('.price').textContent = btn.dataset.price;
 });
+
+// ===== Рулетка скидок =====
+const WHEEL_PRIZES = [
+  { text: 'Скидка 5% при покупке от 5 000 ₽' },
+  { text: 'Удобрение в подарок при покупке от 3 000 ₽' },
+  { text: 'Скидка 3% на весь заказ' },
+  { text: 'Скидка 300 ₽ при покупке от 4 000 ₽' },
+  { text: 'Скидка 10% при покупке от 10 000 ₽' },
+  { text: 'Скидка 7% при покупке от 7 500 ₽' }
+];
+
+const wheelOverlay = document.getElementById('wheelOverlay');
+const wheelBtnEl = document.getElementById('wheelBtn');
+const wheelDisc = document.getElementById('wheelDisc');
+const wheelSpinBtn = document.getElementById('wheelSpin');
+const wheelResult = document.getElementById('wheelResult');
+
+if (wheelOverlay && wheelBtnEl) {
+  wheelBtnEl.addEventListener('click', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('wheelSpinDate') === today) {
+      wheelSpinBtn.disabled = true;
+      wheelSpinBtn.textContent = 'Приходи завтра';
+      wheelResult.textContent = 'Ты уже крутил рулетку сегодня.';
+    } else {
+      wheelSpinBtn.disabled = false;
+      wheelSpinBtn.textContent = 'Крутить!';
+      wheelResult.textContent = '';
+    }
+    wheelOverlay.classList.add('open');
+  });
+
+  document.getElementById('wheelClose').addEventListener('click', () => {
+    wheelOverlay.classList.remove('open');
+  });
+  wheelOverlay.addEventListener('click', (ev) => {
+    if (ev.target === wheelOverlay) wheelOverlay.classList.remove('open');
+  });
+
+  wheelSpinBtn.addEventListener('click', () => {
+    if (wheelSpinBtn.disabled) return;
+    wheelSpinBtn.disabled = true;
+
+    const sector = Math.floor(Math.random() * WHEEL_PRIZES.length);
+    const center = sector * 60 + 30;
+    const current = parseInt(wheelDisc.dataset.rot || '0', 10);
+    const target = current - (current % 360) + 360 * 5 + (360 - center);
+    wheelDisc.dataset.rot = String(target);
+    wheelDisc.style.transform = 'rotate(' + target + 'deg)';
+
+    wheelDisc.addEventListener('transitionend', function handler() {
+      wheelDisc.removeEventListener('transitionend', handler);
+
+      const prize = WHEEL_PRIZES[sector];
+      const code = 'SK-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      localStorage.setItem('wheelCoupon', code);
+      localStorage.setItem('wheelCouponText', prize.text);
+      localStorage.setItem('wheelSpinDate', new Date().toISOString().slice(0, 10));
+
+      wheelResult.textContent = '🎉 ' + prize.text + '. Код купона: ' + code;
+    });
+  });
+}

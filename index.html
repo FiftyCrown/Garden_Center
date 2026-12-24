@@ -880,6 +880,42 @@
       </div>
     </div>
 
+        <!-- Рулетка скидок -->
+    <button class="wheel-fab" id="wheelBtn" title="Рулетка скидок">🎡</button>
+
+    <div class="wheel-overlay" id="wheelOverlay">
+      <div class="wheel-window">
+        <div class="wheel-head">
+          <h3>Рулетка скидок</h3>
+          <button class="cart-close" id="wheelClose">✕</button>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer">▼</div>
+          <div class="wheel" id="wheelDisc">
+            <span class="wheel-label" style="transform: rotate(30deg) translate(0,-92px);">−5%</span>
+            <span class="wheel-label" style="transform: rotate(90deg) translate(0,-92px);">Подарок</span>
+            <span class="wheel-label" style="transform: rotate(150deg) translate(0,-92px);">−3%</span>
+            <span class="wheel-label" style="transform: rotate(210deg) translate(0,-92px);">−300 ₽</span>
+            <span class="wheel-label" style="transform: rotate(270deg) translate(0,-92px);">−10%</span>
+            <span class="wheel-label" style="transform: rotate(330deg) translate(0,-92px);">−7%</span>
+          </div>
+        </div>
+
+        <ul class="wheel-legend">
+          <li>−5% при покупке от 5 000 ₽</li>
+          <li>Удобрение в подарок при покупке от 3 000 ₽</li>
+          <li>−3% на весь заказ</li>
+          <li>−300 ₽ при покупке от 4 000 ₽</li>
+          <li>−10% при покупке от 10 000 ₽</li>
+          <li>−7% при покупке от 7 500 ₽</li>
+        </ul>
+
+        <button class="btn-order wheel-spin" id="wheelSpin">Крутить!</button>
+        <p class="wheel-result" id="wheelResult"></p>
+      </div>
+    </div>
+
     <!-- Форма оформления заказа -->
     <div class="order-overlay" id="orderOverlay">
       <div class="order-window">
