@@ -2,6 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const catalogBtn = document.getElementById('catalogBtn');
   const catalogDropdown = document.getElementById('catalogDropdown');
 
+    // Открытие/закрытие подменю по клику
+    document.querySelectorAll('.sub-toggle').forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const sub = btn.parentElement.querySelector('.sub-dropdown');
+        if (sub) sub.classList.toggle('open');
+      });
+    });
+
   // Кнопки «Смотреть в каталоге» в карусели
 document.querySelectorAll('.slide-btn').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -174,7 +183,8 @@ document.querySelectorAll('.product-card').forEach((card) => {
 
   orderBtn.addEventListener('click', () => {
     const name = card.querySelector('h3').textContent;
-    const volBtn = card.querySelector('.variant-btn.active');
+       const volBtn = card.querySelector('.variant-btn.active') || card.querySelector('.variant.active');
+
     let vol, price, bulk;
 
     if (volBtn) {
