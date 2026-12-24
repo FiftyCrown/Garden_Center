@@ -749,11 +749,12 @@ footer {
   z-index: 101;
 }
 
-/* открываем подменю при наведении и по клику */
-.has-sub:hover .sub-dropdown,
+/* открытие подпунктов при наведении и по клику */
+.has-sub:hover > .sub-dropdown,
 .sub-dropdown.open {
   display: block;
 }
+
 
 /* ===== Кнопки вариантов объёма ===== */
 .variant-buttons {
