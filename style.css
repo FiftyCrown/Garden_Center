@@ -6,11 +6,14 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #2b3e30; /* Тёмно‑зелёный фон */
-  color: #f5f0e6; /* Кремовый текст */
-  line-height: 1.6;
+  background-color: #1c2a1a; /* запасной цвет, пока картинка грузится */
+  background-image: url("img/spruce.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
 }
+
 
 /* ===== Шапка (Header) ===== */
 .main-header {
@@ -1162,3 +1165,4 @@ footer {
   display: block;
   margin: 2px auto 0;
 }
+
