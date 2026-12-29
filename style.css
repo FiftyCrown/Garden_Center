@@ -1166,11 +1166,19 @@ footer {
   padding: 14px 16px;
 }
 
-/* Примечания «от N шт» в карточках каталога — всегда золотые */
-.product-card .hit-bulk,
-.product-card .bulk-note {
+/* Золотые пометки «от 3 шт» — единый стиль для всего каталога */
+[class*="bulk"] {
   color: #f0c46a;
-  background: none;
-  padding: 0;
-  display: block;
 }
+
+/* На тёмных карточках каталога — без плашки, просто золото */
+.product-card .hit-bulk,
+.product-card [class*="bulk"] {
+  color: #f0c46a;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  display: inline-block;
+  font-size: 13px;
+}
+
