@@ -14,8 +14,8 @@
 
 body {
   background:
-    radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(8, 18, 10, 0.55) 100%),
-    linear-gradient(rgba(12, 22, 12, 0.3), rgba(12, 22, 12, 0.3)),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 25%, rgba(8, 18, 10, 0.8) 100%),
+    linear-gradient(rgba(12, 22, 12, 0.5), rgba(12, 22, 12, 0.5)),
     url(img/main_body.jpg) center/cover no-repeat fixed;
   background-color: #1c2a1a;
 }
