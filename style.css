@@ -1308,15 +1308,22 @@ footer {
   color: #d4f5d4;
 }
 
+.catalog-dropdown .sub-toggle {
+  text-align: center;
+}
+
 
 /* ===== Мобильный фон ===== */
+/* ===== Подменю на мобильном: раскрывается вниз на всю ширину ===== */
 @media (max-width: 800px) {
-  body {
-    background:
-      radial-gradient(ellipse at center, rgba(0,0,0,0) 25%, rgba(8, 18, 10, 0.8) 100%),
-      linear-gradient(rgba(12, 22, 12, 0.5), rgba(12, 22, 12, 0.5)),
-      url(img/main_body_mobile.jpg) center/cover no-repeat scroll;
-    background-attachment: scroll;
+  .catalog-dropdown .sub-dropdown {
+    left: 0 !important;
+    right: 0;
+    top: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    z-index: 102;
   }
 }
 
