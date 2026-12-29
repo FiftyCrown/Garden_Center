@@ -1191,3 +1191,44 @@ footer {
   outline: none;
   box-shadow: none;
 }
+
+/* ===== Карусель в стиле каталога (тёмные карточки) ===== */
+.hit-card {
+  background: #3a4f40;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.hit-card img {
+  background: #eef2e6;
+}
+
+.hit-card h3 {
+  color: #f5f0e6;
+}
+
+.hit-price {
+  color: #a8e6a3;
+}
+
+.hit-variant {
+  background: transparent;
+  border-color: #a8e6a3;
+  color: #a8e6a3;
+}
+
+.hit-variant:hover {
+  background: rgba(168, 230, 163, 0.2);
+}
+
+.hit-variant.active {
+  background: #a8e6a3;
+  border-color: #a8e6a3;
+  color: #2b3e30;
+}
+
+.hit-bulk {
+  color: #f0c46a;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
