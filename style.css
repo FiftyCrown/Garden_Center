@@ -7,7 +7,7 @@
 
 body {
   background-color: #1c2a1a; /* запасной цвет, пока картинка грузится */
-  background-image: url("img/spruce.jpg");
+  background-image: url("img/main_body.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
