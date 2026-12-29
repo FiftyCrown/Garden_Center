@@ -29,14 +29,6 @@ body {
 }
 
 
-.main-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45); /* Затемнение для читаемости */
-  z-index: 0;
-}
-
 .header-inner {
   display: flex;
   justify-content: space-between;
