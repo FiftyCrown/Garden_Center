@@ -669,14 +669,15 @@ footer {
 }
 
 .hit-bulk {
-  font-size: 12px;
-  color: #f0c46a;
-  background: rgba(38, 54, 36, 0.9);
+  font-size: 13px;
+  color: #b8860b;
+  background: transparent;
   display: inline-block;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 0;
+  border-radius: 0;
   margin-bottom: 10px;
 }
+
 
 
 .hit-card .hit-bulk:empty {
