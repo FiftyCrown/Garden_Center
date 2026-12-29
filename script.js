@@ -738,3 +738,15 @@ if (authOverlay && profileOverlay) {
 
   updateAuthBtn();
 }
+
+// Подмена фото при выборе фасовки (если у кнопки есть data-img)
+document.querySelectorAll('.variant-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.product-card');
+    const img = card ? card.querySelector('.card-image img') : null;
+    if (img && btn.dataset.img) {
+      img.src = btn.dataset.img;
+      img.alt = img.alt;
+    }
+  });
+});
