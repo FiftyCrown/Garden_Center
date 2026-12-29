@@ -1164,3 +1164,12 @@ footer {
   text-align: center;
   padding: 14px 16px;
 }
+
+/* Примечания «от N шт» в карточках каталога — всегда золотые */
+.product-card .hit-bulk,
+.product-card .bulk-note {
+  color: #f0c46a;
+  background: none;
+  padding: 0;
+  display: block;
+}
