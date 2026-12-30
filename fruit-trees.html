@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плодовые деревья — Садовый Центр "Зелёный Квартал"</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    margin: 0;
+    font-family: "PT Sans", Arial, sans-serif;
+    color: #f5f0e6;
+    background: linear-gradient(180deg, #22301f 0%, #2b3e30 60%, #1d2a1e 100%);
+    min-height: 100vh;
+  }
+  .page-head {
+    max-width: 1100px; margin: 0 auto; padding: 28px 20px 6px;
+  }
+  .page-head h2 { color: #f5f0e6; margin: 0 0 8px; }
+  .page-head p { color: #cfd8c8; margin: 0 0 20px; }
+
+  .crop-tabs {
+    max-width: 1100px; margin: 0 auto 26px; padding: 0 20px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .crop-tab {
+    border: 1px solid rgba(168, 230, 163, 0.55);
+    border-radius: 20px;
+    padding: 8px 20px;
+    background: rgba(16, 28, 16, 0.35);
+    color: #f5f0e6; font-size: 16px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .crop-tab:hover { background: rgba(168,230,163,0.2); border-color: #a8e6a3; }
+  .crop-tab.active { background: #a8e6a3; border-color: #a8e6a3; color: #2b3e30; }
+
+  .product-grid {
+    max-width: 1100px; margin: 0 auto; padding: 0 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .p-card {
+    background: #3a4f40;
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  /* Единый размер фото у всех карточек */
+  .p-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #eef2e6;
+  }
+  .p-media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .25s;
+  }
+  .p-card:hover .p-media img { transform: scale(1.04); }
+  .p-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .p-body h3 { margin: 0 0 8px; color: #f5f0e6; font-size: 17px; }
+  .p-desc { margin: 0 0 12px; color: #d9e2d2; font-size: 14px; line-height: 1.45; flex: 1; }
+  .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .p-price { color: #a8e6a3; font-weight: 700; margin: 0; font-size: 17px; }
+  .btn-cart {
+    border: none; border-radius: 10px;
+    padding: 9px 16px; font-size: 14px; font-weight: 700;
+    background: #2eaa5e; color: #fff; cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-cart:hover { background: #27934f; }
+  .btn-cart.added { background: #6db36d; }
+
+  .soon-note {
+    max-width: 1100px; margin: 0 auto; padding: 40px 20px;
+    text-align: center; color: #cfd8c8; display: none;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+    background: #a8e6a3; color: #2b3e30; font-weight: 700;
+    padding: 10px 22px; border-radius: 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 800px) {
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 0 14px 50px; }
+    .p-body { padding: 10px 12px 12px; }
+    .p-body h3 { font-size: 15px; }
+    .p-desc { font-size: 12.5px; }
+    .p-price { font-size: 15px; }
+    .btn-cart { padding: 8px 12px; font-size: 12.5px; }
+    .crop-tab { padding: 7px 14px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="text-cream">Садовый Центр "Зелёный Квартал"</h1>
+        <p class="address text-cream">г. Никольское, Тосненский р-н,<br>Советский пр-кт, 146</p>
+      </div>
+      <nav class="top-nav">
+        <a href="index.html">Обо мне</a>
+        <a href="index.html">Каталог</a>
+        <a href="index.html">Услуги</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="index.html">Кабинет</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h2>Плодовые деревья</h2>
+      <p>Саженцы яблонь и других плодовых культур. Выберите культуру, чтобы увидеть сорта.</p>
+    </div>
+
+    <div class="crop-tabs">
+      <button class="crop-tab active" data-crop="apple" type="button">Яблоня</button>
+      <button class="crop-tab" data-crop="pear" type="button">Груша</button>
+      <button class="crop-tab" data-crop="plum" type="button">Слива</button>
+      <button class="crop-tab" data-crop="cherry" type="button">Вишня</button>
+    </div>
+
+    <section id="apple" class="product-grid">
+      <article class="p-card">
+        <div class="p-media"><img src="img/aanis_aly.jpg" alt="Яблоня Анис алый"></div>
+        <div class="p-body">
+          <h3>Яблоня Анис алый</h3>
+          <p class="p-desc">Старинный поволжский сорт. Осенний, плоды с алым румянцем и приятным ароматом.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/antonov_zol.jpg" alt="Яблоня Антоновка золотая"></div>
+        <div class="p-body">
+          <h3>Яблоня Антоновка золотая</h3>
+          <p class="p-desc">Осенний сорт. Золотистые плоды с мягкой кислинкой и классическим антоновским ароматом.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/antonovka.jpg" alt="Яблоня Антоновка"></div>
+        <div class="p-body">
+          <h3>Яблоня Антоновка</h3>
+          <p class="p-desc">Классика русских садов. Позднеосенний сорт, душистые плоды, отлично подходят для хранения и мочения.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/aromatnoe.jpg" alt="Яблоня Ароматное"></div>
+        <div class="p-body">
+          <h3>Яблоня Ароматное</h3>
+          <p class="p-desc">Осенний сорт. Сочные плоды с выраженным яблоко-медовым ароматом.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/belorus_malinovoe.jpg" alt="Яблоня Белорусское малиновое"></div>
+        <div class="p-body">
+          <h3>Яблоня Белорусское малиновое</h3>
+          <p class="p-desc">Осенний сорт. Плоды с малиновым румянцем, кисло-сладкий освежающий вкус.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/belyi_naliv.jpg" alt="Яблоня Белый налив"></div>
+        <div class="p-body">
+          <h3>Яблоня Белый налив</h3>
+          <p class="p-desc">Раннелетний сорт. Нежные белые плоды с лёгкой кислинкой — первый урожай сезона.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/brusn.jpg" alt="Яблоня Брусничное"></div>
+        <div class="p-body">
+          <h3>Яблоня Брусничное</h3>
+          <p class="p-desc">Осенний сорт. Плоды с брусничным румянцем и сладко-кислым вкусом.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/doch_melby.jpg" alt="Яблоня Дочь Мелбы"></div>
+        <div class="p-body">
+          <h3>Яблоня Дочь Мелбы</h3>
+          <p class="p-desc">Летний сорт. Крупнее и слаще Мелбы, мякоть с конфетным привкусом.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/grushovka.jpg" alt="Яблоня Грушовка московская"></div>
+        <div class="p-body">
+          <h3>Яблоня Грушовка московская</h3>
+          <p class="p-desc">Старинный раннелетний сорт. Мелкие кисло-сладкие яблочки, идеальны для детских компотов.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/grushovka_zimn.jpg" alt="Яблоня Грушовка зимняя"></div>
+        <div class="p-body">
+          <h3>Яблоня Грушовка зимняя</h3>
+          <p class="p-desc">Зимний сорт. Плоды кисло-сладкого вкуса, хорошо хранятся в погребе.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/jigulev.jpg" alt="Яблоня Жигулёвское"></div>
+        <div class="p-body">
+          <h3>Яблоня Жигулёвское</h3>
+          <p class="p-desc">Осенний сорт. Крупные полосатые плоды, хранятся до декабря.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/konfetnoe.jpg" alt="Яблоня Конфетное"></div>
+        <div class="p-body">
+          <h3>Яблоня Конфетное</h3>
+          <p class="p-desc">Раннелетний сорт. Репутация самого сладкого летнего яблока — любимец детей.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/korishn_polos.jpg" alt="Яблоня Коричное полосатое"></div>
+        <div class="p-body">
+          <h3>Яблоня Коричное полосатое</h3>
+          <p class="p-desc">Осенний сорт. Душистая мякоть с пряным привкусом корицы.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/korobovka.jpg" alt="Яблоня Коробовка"></div>
+        <div class="p-body">
+          <h3>Яблоня Коробовка</h3>
+          <p class="p-desc">Старинный раннелетний сорт. Медово-сладкие мелкие плоды, знаменитая «наливная» мягкость.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/lobo.jpg" alt="Яблоня Лобо"></div>
+        <div class="p-body">
+          <h3>Яблоня Лобо</h3>
+          <p class="p-desc">Зимний сорт. Плоды с бордовым румянцем, кисло-сладкие, лежат до весны.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/malinov_delish.jpg" alt="Яблоня Малиновый делишес"></div>
+        <div class="p-body">
+          <h3>Яблоня Малиновый делишес</h3>
+          <p class="p-desc">Осенний сорт. Десертный вкус и яркая малиновая окраска плодов.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/malinovka.jpg" alt="Яблоня Малиновка"></div>
+        <div class="p-body">
+          <h3>Яблоня Малиновка</h3>
+          <p class="p-desc">Осенний сорт. Плоды с ярко-малиновым румянцем, кисло-сладкие.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/mechta.jpg" alt="Яблоня Мечта"></div>
+        <div class="p-body">
+          <h3>Яблоня Мечта</h3>
+          <p class="p-desc">Летний сорт. Крупные белые плоды с розовым румянцем и сладкой мякотью.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/medunica.jpg" alt="Яблоня Медуница"></div>
+        <div class="p-body">
+          <h3>Яблоня Медуница</h3>
+          <p class="p-desc">Летний сорт. Медово-сладкий вкус — даже без дозревания на подоконнике.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/osen_polos.jpg" alt="Яблоня Осеннее полосатое"></div>
+        <div class="p-body">
+          <h3>Яблоня Осеннее полосатое</h3>
+          <p class="p-desc">Классический осенний сорт (Штрейфлинг). Крупные полосатые плоды с пряным вкусом.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/papirovka.jpg" alt="Яблоня Папировка"></div>
+        <div class="p-body">
+          <h3>Яблоня Папировка</h3>
+          <p class="p-desc">Раннелетний сорт. Белые плоды с характерными подкожными точками, освежающий вкус.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/pepin_shafr.jpg" alt="Яблоня Пепин шафранный"></div>
+        <div class="p-body">
+          <h3>Яблоня Пепин шафранный</h3>
+          <p class="p-desc">Позднеосенний сорт. Плоды с шафранным ароматом, долго хранятся.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/rozovy_naliv.jpg" alt="Яблоня Розовый налив"></div>
+        <div class="p-body">
+          <h3>Яблоня Розовый налив</h3>
+          <p class="p-desc">Летний сорт. Наливные плоды с нежным розовым румянцем.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/slaava_pobed.jpg" alt="Яблоня Слава победителям"></div>
+        <div class="p-body">
+          <h3>Яблоня Слава победителям</h3>
+          <p class="p-desc">Раннеосенний сорт. Крупные плоды, щедрые и стабильные урожаи.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/uelsi.jpg" alt="Яблоня Уэлси"></div>
+        <div class="p-body">
+          <h3>Яблоня Уэлси</h3>
+          <p class="p-desc">Зимний сорт. Мякоть с необычным земляничным ароматом, отлично хранится.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/uslada.jpg" alt="Яблоня Услада"></div>
+        <div class="p-body">
+          <h3>Яблоня Услада</h3>
+          <p class="p-desc">Осенний сорт. Десертный вкус с почти незаметной кислотой, сочная мякоть.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+      <article class="p-card">
+        <div class="p-media"><img src="img/zvezdochka.jpg" alt="Яблоня Звёздочка"></div>
+        <div class="p-body">
+          <h3>Яблоня Звёздочка</h3>
+          <p class="p-desc">Зимний сорт. Плоды лежат до весны, вкус полнее после двух недель дозревания.</p>
+          <div class="p-foot">
+            <!-- ЦЕНА: впиши свою вместо «1300» -->
+            <p class="p-price">1300</p>
+            <button class="btn-cart" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="pear" class="soon-note">Сорта груши появятся в каталоге совсем скоро.</section>
+    <section id="plum" class="soon-note">Сорта сливы появятся в каталоге совсем скоро.</section>
+    <section id="cherry" class="soon-note">Сорта вишни появятся в каталоге совсем скоро.</section>
+  </main>
+
+  <footer>
+    © 2027 FiftyCrown. Все права защищены.
+  </footer>
+
+  <div class="toast" id="toast">Добавлено в корзину</div>
+
+<script>
+  // Переключение культур
+  document.querySelectorAll('.crop-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.crop-tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      ['apple', 'pear', 'plum', 'cherry'].forEach(function (id) {
+        document.getElementById(id).style.display = (id === btn.dataset.crop) ? '' : 'none';
+      });
+      if (btn.dataset.crop !== 'apple') document.getElementById(btn.dataset.crop).style.display = 'block';
+    });
+  });
+  // Кнопка «В корзину»
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  document.querySelectorAll('.btn-cart').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
