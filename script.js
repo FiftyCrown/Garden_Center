@@ -754,7 +754,7 @@ document.querySelectorAll('.variant-btn').forEach(btn => {
 // ===== Возраст саженцев яблонь (3/4/5 лет) =====
 document.querySelectorAll('.product-card').forEach((card) => {
   const img = card.querySelector('.card-image img');
-  if (!img || img.getAttribute('src').indexOf('plod/yabloko/') === -1) return;
+  if (!img || img.getAttribute('src').indexOf('plod/') === -1) return;
   if (card.querySelector('.variant-buttons')) return;
 
   const descEl = card.querySelector('.description');
