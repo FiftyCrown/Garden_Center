@@ -750,3 +750,36 @@ document.querySelectorAll('.variant-btn').forEach(btn => {
     }
   });
 });
+
+// ===== Возраст саженцев яблонь (3/4/5 лет) =====
+document.querySelectorAll('.product-card').forEach((card) => {
+  const img = card.querySelector('.card-image img');
+  if (!img || img.getAttribute('src').indexOf('plod/yabloko/') === -1) return;
+  if (card.querySelector('.variant-buttons')) return;
+
+  const descEl = card.querySelector('.description');
+  const baseDesc = descEl ? descEl.textContent : '';
+  const priceEl = card.querySelector('.price');
+  const priceText = priceEl ? priceEl.textContent : 'Цена уточняется';
+
+  const box = document.createElement('div');
+  box.className = 'variant-buttons';
+
+  ['3 года', '4 года', '5 лет'].forEach((age, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'variant-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = age;
+    btn.dataset.price = priceText;
+    btn.dataset.desc = 'Возраст: ' + age + '. ' + baseDesc;
+    btn.addEventListener('click', () => {
+      box.querySelectorAll('.variant-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (priceEl) priceEl.textContent = btn.dataset.price;
+      if (descEl) descEl.textContent = btn.dataset.desc;
+    });
+    box.appendChild(btn);
+  });
+
+  const h3 = card.querySelector('h3');
+  if (h3) h3.after(box);
+});
