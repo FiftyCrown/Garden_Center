@@ -6,12 +6,6 @@
 }
 
 /* ===== Базовые стили ===== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 body {
   background:
     radial-gradient(ellipse at center, rgba(0,0,0,0) 25%, rgba(8, 18, 10, 0.8) 100%),
@@ -27,7 +21,6 @@ body {
   padding: 16px 0;
   z-index: 10;
 }
-
 
 .header-inner {
   display: flex;
@@ -97,7 +90,7 @@ body {
 }
 
 .catalog-dropdown {
-  display: none; /* Скрыто по умолчанию */
+  display: none; /* скрыто по умолчанию */
   position: absolute;
   top: 100%;
   left: 0;
@@ -111,7 +104,7 @@ body {
 }
 
 .catalog-dropdown.open {
-  display: block; /* Показываем при классе open */
+  display: block; /* показываем при классе open */
 }
 
 .catalog-dropdown a {
@@ -151,7 +144,7 @@ body {
   margin-bottom: 20px;
 }
 
-/* ВАЖНО: скрываем все категории по умолчанию, показываем только активную */
+/* Скрываем все категории по умолчанию, показываем только активную */
 .category-section {
   display: none;
 }
@@ -166,7 +159,6 @@ body {
 .category-section.active .category-section {
   display: block;
 }
-
 
 /* Сетка товаров */
 .catalog-grid {
@@ -189,7 +181,6 @@ body {
 
 .card-image {
   height: 220px;
-  background: #eef2e6;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -201,10 +192,8 @@ body {
 .card-image img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
-
-
 
 .product-card h3 {
   color: #f5f0e6;
@@ -222,10 +211,9 @@ body {
   font-size: 14px;
 }
 
-/* Кнопка заказа — ДОДЕЛАНО */
 .btn-order {
   background-color: #a8e6a3;
-  color: #2b3e30; /* Тёмный цвет текста, чтобы читался на светло‑зелёном фоне */
+  color: #2b3e30;
   border: none;
   padding: 10px 16px;
   border-radius: 6px;
@@ -240,14 +228,17 @@ body {
 
 footer {
   background: rgba(16, 28, 16, 0.75);
+  color: #cfe6cf;
+  text-align: center;
+  padding: 14px 16px;
 }
 
-
-/* Кнопки выбора объёма */
+/* ===== Кнопки выбора объёма ===== */
 .variant-buttons {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
+  margin: 8px 0;
 }
 
 .variant-btn {
@@ -279,6 +270,7 @@ footer {
   font-size: 13px;
   font-weight: 600;
 }
+
 /* ===== Корзина ===== */
 .cart-fab {
   position: fixed;
@@ -416,13 +408,29 @@ footer {
   box-sizing: border-box;
 }
 
+.cart-clear {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #cfe0cf;
+  border-radius: 10px;
+  background: transparent;
+  color: #4a6b4a;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cart-clear:hover {
+  background: #f0f5ef;
+}
 
 /* ===== Форма заказа ===== */
 .order-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
-  display: none; /* окно скрыто, открывается классом .open */
+  display: none;
   align-items: center;
   justify-content: center;
   z-index: 300;
@@ -453,25 +461,6 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-#orderForm input {
-  background: #22402a;
-  border: 1px solid rgba(168, 230, 163, 0.4);
-  border-radius: 6px;
-  padding: 10px 12px;
-  color: #f5f0e6;
-  font-family: inherit;
-  font-size: 14px;
-}
-
-#orderForm input::placeholder {
-  color: #9fb8a0;
-}
-
-#orderForm input:focus {
-  outline: none;
-  border-color: #a8e6a3;
 }
 
 .delivery-toggle {
@@ -555,11 +544,13 @@ footer {
   transition: transform 0.5s ease;
 }
 
+/* Карточка хита — в стиле каталога (тёмная) */
 .hit-card {
   min-width: calc((100% - 45px) / 4);
-  background: #e9f2e4;
+  background: #3a4f40;
   border-radius: 14px;
   padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -569,16 +560,15 @@ footer {
   width: 100%;
   height: 140px;
   object-fit: contain;
-  background: #fff;
+  background: #eef2e6;
   border-radius: 10px;
   margin-bottom: 12px;
 }
 
-
 .hit-card h3 {
   font-size: 15px;
   line-height: 1.3;
-  color: #222;
+  color: #f5f0e6;
   margin-bottom: 10px;
   flex-grow: 1;
 }
@@ -586,10 +576,9 @@ footer {
 .hit-price {
   font-size: 18px;
   font-weight: bold;
-  color: #145214;
+  color: #a8e6a3;
   margin-bottom: 10px;
 }
-
 
 .hit-add {
   background: #2ea44f;
@@ -607,7 +596,7 @@ footer {
   background: #34b95a;
 }
 
-/* круглые стрелки снаружи, как в референсе */
+/* Круглые стрелки снаружи */
 .hits-arrow {
   position: absolute;
   top: 50%;
@@ -652,9 +641,9 @@ footer {
 }
 
 .hit-variant {
-  background: #fff;
-  border: 1px solid #9fc39f;
-  color: #145214;
+  background: transparent;
+  border: 1px solid #a8e6a3;
+  color: #a8e6a3;
   font-size: 12px;
   padding: 4px 9px;
   border-radius: 6px;
@@ -662,15 +651,19 @@ footer {
   transition: background 0.15s, color 0.15s;
 }
 
+.hit-variant:hover {
+  background: rgba(168, 230, 163, 0.2);
+}
+
 .hit-variant.active {
-  background: #2ea44f;
-  border-color: #2ea44f;
-  color: #fff;
+  background: #a8e6a3;
+  border-color: #a8e6a3;
+  color: #2b3e30;
 }
 
 .hit-bulk {
   font-size: 13px;
-  color: #b8860b;
+  color: #f0c46a;
   background: transparent;
   display: inline-block;
   padding: 0;
@@ -678,29 +671,9 @@ footer {
   margin-bottom: 10px;
 }
 
-
-
 .hit-card .hit-bulk:empty {
   display: none;
 }
-
-.cart-clear {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border: 1px solid #cfe0cf;
-  border-radius: 10px;
-  background: transparent;
-  color: #4a6b4a;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.cart-clear:hover {
-  background: #f0f5ef;
-}
-
 
 .product-card .btn-order,
 .hit-card .hit-add {
@@ -761,14 +734,7 @@ footer {
   display: block;
 }
 
-
-/* ===== Кнопки вариантов объёма ===== */
-.variant-buttons {
-  display: flex;
-  gap: 8px;
-  margin: 8px 0;
-}
-
+/* ===== Кнопки вариантов объёма (жидкие удобрения) ===== */
 .variant {
   flex: 1;
   padding: 7px 12px;
@@ -791,122 +757,6 @@ footer {
   border-color: #7cb87c;
   color: #1e2b20;
   font-weight: 600;
-}
-
-/* ===== Рулетка скидок ===== */
-.wheel-fab {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: none;
-  background: #f0c46a;
-  color: #2b3e30;
-  font-size: 26px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  z-index: 100;
-}
-
-.wheel-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 300;
-}
-
-.wheel-overlay.open {
-  display: flex;
-}
-
-.wheel-window {
-  width: min(420px, 92vw);
-  max-height: 90vh;
-  overflow-y: auto;
-  background: #2b3e30;
-  border-radius: 12px;
-  padding: 20px;
-  color: #eaf2ea;
-}
-
-.wheel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.wheel-stage {
-  position: relative;
-  width: 260px;
-  margin: 14px auto 16px;
-}
-
-.wheel-pointer {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 22px;
-  color: #f0c46a;
-  z-index: 2;
-}
-
-.wheel {
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: conic-gradient(
-    #a8e6a3 0deg 60deg,
-    #f0c46a 60deg 120deg,
-    #a8e6a3 120deg 180deg,
-    #f0c46a 180deg 240deg,
-    #a8e6a3 240deg 300deg,
-    #f0c46a 300deg 360deg
-  );
-  border: 6px solid #1f2e24;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  position: relative;
-  transition: transform 4s cubic-bezier(0.15, 0.9, 0.25, 1);
-}
-
-.wheel-label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-origin: 0 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #22402a;
-}
-
-.wheel-legend {
-  margin: 0 0 14px;
-  padding-left: 20px;
-  font-size: 13px;
-  color: #dcd0c0;
-}
-
-.wheel-spin {
-  width: 100%;
-}
-
-.wheel-spin:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.wheel-result {
-  min-height: 22px;
-  text-align: center;
-  font-weight: 700;
-  margin-top: 10px;
-  color: #a8e6a3;
 }
 
 /* ===== Рулетка скидок ===== */
@@ -1160,13 +1010,6 @@ footer {
   margin: 2px auto 0;
 }
 
-footer {
-  background: rgba(16, 28, 16, 0.75);
-  color: #cfe6cf;
-  text-align: center;
-  padding: 14px 16px;
-}
-
 /* Золотые пометки «от 3 шт» — единый стиль для всего каталога */
 [class*="bulk"] {
   color: #f0c46a;
@@ -1181,56 +1024,6 @@ footer {
   padding: 2px 0;
   display: inline-block;
   font-size: 13px;
-}
-
-/* Убираем обводку и линии у карточек хитов */
-.hit-card,
-.hits-viewport,
-.hits-track {
-  border: none;
-  outline: none;
-  box-shadow: none;
-}
-
-/* ===== Карусель в стиле каталога (тёмные карточки) ===== */
-.hit-card {
-  background: #3a4f40;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-.hit-card img {
-  background: #eef2e6;
-}
-
-.hit-card h3 {
-  color: #f5f0e6;
-}
-
-.hit-price {
-  color: #a8e6a3;
-}
-
-.hit-variant {
-  background: transparent;
-  border-color: #a8e6a3;
-  color: #a8e6a3;
-}
-
-.hit-variant:hover {
-  background: rgba(168, 230, 163, 0.2);
-}
-
-.hit-variant.active {
-  background: #a8e6a3;
-  border-color: #a8e6a3;
-  color: #2b3e30;
-}
-
-.hit-bulk {
-  color: #f0c46a;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
 }
 
 /* ===== Обводка пунктов меню ===== */
@@ -1312,8 +1105,6 @@ footer {
   text-align: center;
 }
 
-
-/* ===== Мобильный фон ===== */
 /* ===== Подменю на мобильном: раскрывается вниз на всю ширину ===== */
 @media (max-width: 800px) {
   .catalog-dropdown .sub-dropdown {
@@ -1327,20 +1118,9 @@ footer {
   }
 }
 
-.card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
+/* ===== Подзаголовок категории ===== */
 .category-lead {
-    color: #cfe0cf;
-    font-size: 1.05em;
-    margin: 0 0 18px 0;
-}
-
-.card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  color: #cfe0cf;
+  font-size: 1.05em;
+  margin: 0 0 18px 0;
 }
